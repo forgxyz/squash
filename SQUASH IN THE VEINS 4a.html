@@ -446,28 +446,23 @@ body {
   text-decoration: underline;
 }
 
-/* video placeholder */
-a.video-placeholder {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 18px 24px;
+/* inline video player */
+.clip-wrap {
   margin: 20px 0;
-  font-family: -apple-system, sans-serif;
-  font-size: 13px;
+}
+.clip-wrap .clip-label {
+  font-size: 12px;
   color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  cursor: pointer;
+  font-style: italic;
+  margin-bottom: 4px;
 }
-a.video-placeholder:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.clip-wrap video {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  border-radius: 6px;
+  background: #000;
 }
-
-.video-placeholder .icon { font-size: 24px; }
 
 /* legend on index */
 .legend {
@@ -1112,22 +1107,22 @@ a.video-placeholder:hover {
  <tr>
   <td width="609" colspan="4" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
   <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
-  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">The </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:aqua"><a class="video-placeholder" href="linked clips/frhnd vlly drv bk vw 1.mpeg"><span class="icon">▶</span><span>Video clip: <em>frhnd vlly drv bk vw 1</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">The </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:aqua"><div class="clip-wrap"><div class="clip-label">frhnd vlly drv bk vw 1</div><video controls preload="none" src="linked clips/frhnd vlly drv bk vw 1.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
   EN-GB"> shows a rear view of the shot. Notice the pace and height of the ball
   when struck, and on impact at the front wall. The </span><b style="mso-bidi-font-weight:
   normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:
-  12.0pt;mso-bidi-font-size:10.0pt;color:aqua"><a class="video-placeholder" href="linked clips/frhnd vlly drv bk vw 2.mpeg"><span class="icon">▶</span><span>Video clip: <em>frhnd vlly drv bk vw 2</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  12.0pt;mso-bidi-font-size:10.0pt;color:aqua"><div class="clip-wrap"><div class="clip-label">frhnd vlly drv bk vw 2</div><video controls preload="none" src="linked clips/frhnd vlly drv bk vw 2.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
   EN-GB"> is from the same angle, but shows how the player stretches to hit the
   ball. The following </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;
-  mso-bidi-font-size:10.0pt;color:aqua"><a class="video-placeholder" href="linked clips/frhnd vlly frnt vw mnt.mpeg"><span class="icon">▶</span><span>Video clip: <em>frhnd vlly frnt vw mnt</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span lang="IT" style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:aqua;
+  mso-bidi-font-size:10.0pt;color:aqua"><div class="clip-wrap"><div class="clip-label">frhnd vlly frnt vw mnt</div><video controls preload="none" src="linked clips/frhnd vlly frnt vw mnt.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span lang="IT" style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:aqua;
   mso-ansi-language:EN-GB"> </span><span style="font-size:12.0pt;mso-bidi-font-size:
   10.0pt;color:silver;mso-ansi-language:EN-GB">shows a front view and close-up
   of the shot. The ball makes its second bounce very low on the back wall. The
-  same shot is then executed with the use of the other foot as seen </span><a class="video-placeholder" href="linked clips/frhnd vlly drv othr ft bk vw.mpeg"><span class="icon">▶</span><span>Video clip: <em>frhnd vlly drv othr ft bk vw</em></span></a><![if !supportNestedAnchors]><![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  same shot is then executed with the use of the other foot as seen </span><div class="clip-wrap"><div class="clip-label">frhnd vlly drv othr ft bk vw</div><video controls preload="none" src="linked clips/frhnd vlly drv othr ft bk vw.mp4"></video></div><![if !supportNestedAnchors]><![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
   EN-GB">, and </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;
-  mso-bidi-font-size:10.0pt;color:aqua"><a class="video-placeholder" href="linked clips/frhnd vlly othr ft frnt vw.mpeg"><span class="icon">▶</span><span>Video clip: <em>frhnd vlly othr ft frnt vw</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  mso-bidi-font-size:10.0pt;color:aqua"><div class="clip-wrap"><div class="clip-label">frhnd vlly othr ft frnt vw</div><video controls preload="none" src="linked clips/frhnd vlly othr ft frnt vw.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
   EN-GB">. The last </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;
-  mso-bidi-font-size:10.0pt;color:aqua"><a class="video-placeholder" href="linked clips/frhnd vlly hg bll frnt vw.mpeg"><span class="icon">▶</span><span>Video clip: <em>frhnd vlly hg bll frnt vw</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  mso-bidi-font-size:10.0pt;color:aqua"><div class="clip-wrap"><div class="clip-label">frhnd vlly hg bll frnt vw</div><video controls preload="none" src="linked clips/frhnd vlly hg bll frnt vw.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
   EN-GB"> is of the same shot played off a higher ball.<o:p></o:p></span></p>
   </td>
  </tr>
@@ -1173,7 +1168,7 @@ a.video-placeholder:hover {
   <td width="609" colspan="4" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
   <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
   mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">Moving on to
-  the backhand side, let us first watch how the shot is </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:aqua"><a class="video-placeholder" href="linked clips/bkhnd vlly drv bk vw.mpeg"><span class="icon">▶</span><span>Video clip: <em>bkhnd vlly drv bk vw</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:
+  the backhand side, let us first watch how the shot is </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:aqua"><div class="clip-wrap"><div class="clip-label">bkhnd vlly drv bk vw</div><video controls preload="none" src="linked clips/bkhnd vlly drv bk vw.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:
   12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">. The
   technique is basically the same as that for the backhand drive. The video
   clearly shows how the player’s elbow remains very low during preparation and
@@ -1269,7 +1264,7 @@ a.video-placeholder:hover {
   <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
   mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">The same shot
   can also be played off the </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;
-  mso-bidi-font-size:10.0pt;color:aqua"><a class="video-placeholder" href="linked clips/bkhnd vlly drv othr ft bk vw 1.mpeg"><span class="icon">▶</span><span>Video clip: <em>bkhnd vlly drv othr ft bk vw 1</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  mso-bidi-font-size:10.0pt;color:aqua"><div class="clip-wrap"><div class="clip-label">bkhnd vlly drv othr ft bk vw 1</div><video controls preload="none" src="linked clips/bkhnd vlly drv othr ft bk vw 1.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
   EN-GB">. Many players find that they can delay impact when the left foot is
   used, but the shot lacks power. Why would a player want to delay impact? If
   the opponent's shot were slow but high and clinging to the side wall, instead
@@ -1290,7 +1285,7 @@ a.video-placeholder:hover {
  <tr>
   <td width="283" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
   <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
-  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">This </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:aqua"><a class="video-placeholder" href="linked clips/bkhnd vlly drv othr ft bk vw.mpeg"><span class="icon">▶</span><span>Video clip: <em>bkhnd vlly drv othr ft bk vw</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">This </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:aqua"><div class="clip-wrap"><div class="clip-label">bkhnd vlly drv othr ft bk vw</div><video controls preload="none" src="linked clips/bkhnd vlly drv othr ft bk vw.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
   EN-GB"> has been included to demonstrate that when the point of impact is
   low, the ball must be directed well below the service line to achieve perfect
   length.<o:p></o:p></span></p>
@@ -1330,7 +1325,7 @@ a.video-placeholder:hover {
   <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
   mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">The video
   clip, which can be viewed </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;
-  mso-bidi-font-size:10.0pt;color:aqua"><a class="video-placeholder" href="linked clips/tech frhnd drv to vly.mpeg"><span class="icon">▶</span><span>Video clip: <em>tech frhnd drv to vly</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:
+  mso-bidi-font-size:10.0pt;color:aqua"><div class="clip-wrap"><div class="clip-label">tech frhnd drv to vly</div><video controls preload="none" src="linked clips/tech frhnd drv to vly.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:
   12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">,
   demonstrates how the swing used for the straight drive is very similar to
   that used for the volley. As the point of impact is higher off the ground,
@@ -1350,7 +1345,7 @@ a.video-placeholder:hover {
   mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">In contrast,
   this </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:
   normal"><span lang="IT" style="font-size:12.0pt;mso-bidi-font-size:10.0pt;
-  color:aqua"><a class="video-placeholder" href="linked clips/frhnd vly err frnt vw.mpeg"><span class="icon">▶</span><span>Video clip: <em>frhnd vly err frnt vw</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  color:aqua"><div class="clip-wrap"><div class="clip-label">frhnd vly err frnt vw</div><video controls preload="none" src="linked clips/frhnd vly err frnt vw.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
   EN-GB"> demonstrates a common error among less expert players. The shoulder
   and arm are raised higher to hit the ball on the volley. Such an error should
   be totally avoided, as the player would never be able to make full use of the
@@ -1361,7 +1356,7 @@ a.video-placeholder:hover {
   text-underline:none"><span lang="EN-US">click here to go<span lang="EN-US"> <span lang="EN-US">t<span style="mso-bookmark:_Hlt527522371"><span lang="EN-US">h</span></span></span></span></span></span><span lang="EN-US" style="color:aqua;mso-ansi-language:EN-GB;text-decoration:none;
   text-underline:none"><span lang="EN-US">e<span style="mso-bookmark:_Hlt527522481"><span lang="EN-US">r</span></span></span></span><span lang="EN-US" style="color:aqua;
   mso-ansi-language:EN-GB;text-decoration:none;text-underline:none"><span lang="EN-US">e now</span></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
-  EN-GB">)<span style="mso-spacerun: yes">  </span>The similar error </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:aqua"><a class="video-placeholder" href="linked clips/bkhnd vly err 1.mpeg"><span class="icon">▶</span><span>Video clip: <em>bkhnd vly err 1</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB">)<span style="mso-spacerun: yes">  </span>The similar error </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:aqua"><div class="clip-wrap"><div class="clip-label">bkhnd vly err 1</div><video controls preload="none" src="linked clips/bkhnd vly err 1.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
   EN-GB"> side, creates less disastrous consequences but should not be left
   uncorrected. <o:p></o:p></span></p>
   </td>

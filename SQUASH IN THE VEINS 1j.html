@@ -446,28 +446,23 @@ body {
   text-decoration: underline;
 }
 
-/* video placeholder */
-a.video-placeholder {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 18px 24px;
+/* inline video player */
+.clip-wrap {
   margin: 20px 0;
-  font-family: -apple-system, sans-serif;
-  font-size: 13px;
+}
+.clip-wrap .clip-label {
+  font-size: 12px;
   color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  cursor: pointer;
+  font-style: italic;
+  margin-bottom: 4px;
 }
-a.video-placeholder:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.clip-wrap video {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  border-radius: 6px;
+  background: #000;
 }
-
-.video-placeholder .icon { font-size: 24px; }
 
 /* legend on index */
 .legend {
@@ -911,7 +906,7 @@ a.video-placeholder:hover {
   to hit whichever shot he wishes to, be it hard, soft, straight down the wall,
   or across the court. (photo right)<span style="mso-spacerun: yes"> 
   </span>This </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;
-  mso-bidi-font-size:10.0pt;color:aqua"><a class="video-placeholder" href="linked clips/frhnd tech frnt vw.mpeg"><span class="icon">▶</span><span>Video clip: <em>frhnd tech frnt vw</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  mso-bidi-font-size:10.0pt;color:aqua"><div class="clip-wrap"><div class="clip-label">frhnd tech frnt vw</div><video controls preload="none" src="linked clips/frhnd tech frnt vw.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
   EN-GB"> demonstrates how using the proper foot forces a player into the
   correct position towards the sidewall.<o:p></o:p></span></p>
   </td>

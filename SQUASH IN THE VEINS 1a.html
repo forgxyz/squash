@@ -446,28 +446,23 @@ body {
   text-decoration: underline;
 }
 
-/* video placeholder */
-a.video-placeholder {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 18px 24px;
+/* inline video player */
+.clip-wrap {
   margin: 20px 0;
-  font-family: -apple-system, sans-serif;
-  font-size: 13px;
+}
+.clip-wrap .clip-label {
+  font-size: 12px;
   color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  cursor: pointer;
+  font-style: italic;
+  margin-bottom: 4px;
 }
-a.video-placeholder:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.clip-wrap video {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  border-radius: 6px;
+  background: #000;
 }
-
-.video-placeholder .icon { font-size: 24px; }
 
 /* legend on index */
 .legend {

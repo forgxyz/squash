@@ -446,28 +446,23 @@ body {
   text-decoration: underline;
 }
 
-/* video placeholder */
-a.video-placeholder {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 18px 24px;
+/* inline video player */
+.clip-wrap {
   margin: 20px 0;
-  font-family: -apple-system, sans-serif;
-  font-size: 13px;
+}
+.clip-wrap .clip-label {
+  font-size: 12px;
   color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  cursor: pointer;
+  font-style: italic;
+  margin-bottom: 4px;
 }
-a.video-placeholder:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.clip-wrap video {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  border-radius: 6px;
+  background: #000;
 }
-
-.video-placeholder .icon { font-size: 24px; }
 
 /* legend on index */
 .legend {
@@ -2535,11 +2530,11 @@ a.video-placeholder:hover {
   here with the help of a series of video clips. The player in the dark shirt
   is unable to send his ball deep into the back corners, and is being driven
   behind by an opponent who is keen to volley and stay in front.<span style="mso-spacerun: yes">  </span></span><b style="mso-bidi-font-weight:
-  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a class="video-placeholder" href="linked clips/tctcs th wlls crmbl.mpeg"><span class="icon">▶</span><span>Video clip: <em>tctcs th wlls crmbl</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><span style="mso-spacerun: yes">   </span>His loose
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><div class="clip-wrap"><div class="clip-label">tctcs th wlls crmbl</div><video controls preload="none" src="linked clips/tctcs th wlls crmbl.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><span style="mso-spacerun: yes">   </span>His loose
   shots allow the opponent to stay in front and move him around the court.<span style="mso-spacerun: yes">  </span></span><b style="mso-bidi-font-weight:
-  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a class="video-placeholder" href="linked clips/tctcsth wls crmbl 1.mpeg"><span class="icon">▶</span><span>Video clip: <em>tctcsth wls crmbl 1</em></span></a><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"><span style="mso-spacerun: yes">    </span></span><a class="video-placeholder" href="linked clips/tctcs th wlls crmbl 4.mpeg"><span class="icon">▶</span><span>Video clip: <em>tctcs th wlls crmbl 4</em></span></a><![if !supportNestedAnchors]><![endif]><span style="color:silver"><span style="mso-spacerun: yes">  </span></span></i></b><span style="color:silver">Eventually,
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><div class="clip-wrap"><div class="clip-label">tctcsth wls crmbl 1</div><video controls preload="none" src="linked clips/tctcsth wls crmbl 1.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"><span style="mso-spacerun: yes">    </span></span><div class="clip-wrap"><div class="clip-label">tctcs th wlls crmbl 4</div><video controls preload="none" src="linked clips/tctcs th wlls crmbl 4.mp4"></video></div><![if !supportNestedAnchors]><![endif]><span style="color:silver"><span style="mso-spacerun: yes">  </span></span></i></b><span style="color:silver">Eventually,
   he is driven back far enough and the opponent adds accuracy to his shots to
-  produce winners.<span style="mso-spacerun: yes">   </span></span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a class="video-placeholder" href="linked clips/tctcs th wlls crmbl 1.mpeg"><span class="icon">▶</span><span>Video clip: <em>tctcs th wlls crmbl 1</em></span></a><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"><span style="mso-spacerun: yes">    </span></span><span style="color:aqua"><a class="video-placeholder" href="linked clips/tctcsth wls crmbl 2.mpeg"><span class="icon">▶</span><span>Video clip: <em>tctcsth wls crmbl 2</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
+  produce winners.<span style="mso-spacerun: yes">   </span></span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><div class="clip-wrap"><div class="clip-label">tctcs th wlls crmbl 1</div><video controls preload="none" src="linked clips/tctcs th wlls crmbl 1.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"><span style="mso-spacerun: yes">    </span></span><span style="color:aqua"><div class="clip-wrap"><div class="clip-label">tctcsth wls crmbl 2</div><video controls preload="none" src="linked clips/tctcsth wls crmbl 2.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
   </td>
  </tr>
  <tr>
@@ -2559,7 +2554,7 @@ a.video-placeholder:hover {
   pace, must be well directed to the back and not bounce out of the back
   corners. The player could try to slow the pace down for a few rallies and
   play a totally defensive game if he is not able to produce low penetrating
-  shots. The defensive game (</span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a class="video-placeholder" href="linked clips/mngs to rdc pce 2.mpeg"><span class="icon">▶</span><span>Video clip: <em>mngs to rdc pce 2</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver">) gives him the chance to return to the T and move at a
+  shots. The defensive game (</span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><div class="clip-wrap"><div class="clip-label">mngs to rdc pce 2</div><video controls preload="none" src="linked clips/mngs to rdc pce 2.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver">) gives him the chance to return to the T and move at a
   less intense pace. This may give him the chance to regain his composure. At
   the same time, the opponent who is still trying to attack and raise the pace,
   is working hard.<o:p></o:p></span></p>
@@ -2682,7 +2677,7 @@ a.video-placeholder:hover {
   really stretch the opponent, and on the successive shot, manages to
   out-position him. He gets him running and concludes the rally with a
   winner.<span style="mso-spacerun: yes">  </span></span><b style="mso-bidi-font-weight:
-  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a class="video-placeholder" href="linked clips/tctcs th wlls crmbl tks ovr.mpeg"><span class="icon">▶</span><span>Video clip: <em>tctcs th wlls crmbl tks ovr</em></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><span style="mso-spacerun: yes">  </span>The opponent is a little less confident
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><div class="clip-wrap"><div class="clip-label">tctcs th wlls crmbl tks ovr</div><video controls preload="none" src="linked clips/tctcs th wlls crmbl tks ovr.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><span style="mso-spacerun: yes">  </span>The opponent is a little less confident
   and less brilliant now. In the next rally, the opponent is no longer super
   quick on the attack, and our player gets a chance to fight for the “T”. They
   both get their fare share. Our player gains more confidence and is ready to
@@ -2701,7 +2696,7 @@ a.video-placeholder:hover {
   padding:0cm 3.1pt 0cm 3.1pt">
   <p class="MsoBodyText"><span style="color:silver">If the player continues to be
   successful in staying in the middle </span><b style="mso-bidi-font-weight:
-  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a class="video-placeholder" href="linked clips/tctcs mngs to rse pce.mpeg"><span class="icon">▶</span><span>Video clip: <em>tctcs mngs to rse pce</em></span></a><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"> </span></i></b><span style="color:silver">and comes up
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><div class="clip-wrap"><div class="clip-label">tctcs mngs to rse pce</div><video controls preload="none" src="linked clips/tctcs mngs to rse pce.mp4"></video></div><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"> </span></i></b><span style="color:silver">and comes up
   with excellent winners, the situation could well turn to his favour.<span style="mso-spacerun: yes">  </span>Having demonstrated that he can produce
   threatening shots to the back, and then at the right moment to the front, he
   has effectively loaded some weight onto his opponent’s shoulders. It is this
