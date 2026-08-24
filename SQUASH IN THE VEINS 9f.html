@@ -1,0 +1,3250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never change a winning game? — Squash in the Veins</title>
+<style>
+:root {
+  --bg: #1a1a1a;
+  --surface: #242424;
+  --surface2: #2e2e2e;
+  --border: #3a3a3a;
+  --text: #e8e6e0;
+  --text-muted: #888;
+  --accent: #c8a96e;
+  --accent2: #e07050;
+  --missing: #555;
+  --nav-width: 300px;
+  --content-max: 820px;
+  --topbar-h: 52px;
+}
+
+:root.light {
+  --bg: #f5f2ed;
+  --surface: #ffffff;
+  --surface2: #ede9e3;
+  --border: #d5cfc6;
+  --text: #2a2520;
+  --text-muted: #7a7068;
+  --accent: #8a6a2a;
+  --accent2: #b84030;
+  --missing: #bbb;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+#nav {
+  width: var(--nav-width);
+  min-width: var(--nav-width);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+}
+
+#nav-header {
+  padding: 20px 16px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+#nav-header a {
+  text-decoration: none;
+  color: inherit;
+}
+
+#nav-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+#nav-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+#nav-search {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+#nav-search input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 12px;
+  padding: 6px 10px;
+  outline: none;
+}
+
+#nav-search input:focus {
+  border-color: var(--accent);
+}
+
+#nav-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+
+.nav-part {
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-part-title {
+  padding: 10px 14px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.nav-part-title:hover { color: var(--text); }
+.nav-part-title .arrow { font-size: 9px; transition: transform 0.2s; }
+.nav-part.collapsed .arrow { transform: rotate(-90deg); }
+.nav-part.collapsed .nav-chapters { display: none; }
+
+.nav-chapter {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 14px 5px 20px;
+  text-decoration: none;
+  line-height: 1.35;
+  border-radius: 0;
+  transition: background 0.12s;
+}
+
+.nav-chapter:hover { background: var(--surface2); }
+
+.nav-chapter.active {
+  background: var(--surface2);
+  border-left: 2px solid var(--accent);
+  padding-left: 18px;
+}
+
+.nav-chapter.available { color: var(--text); }
+.nav-chapter.missing   { color: var(--missing); cursor: default; pointer-events: none; }
+
+.nav-chapter .ch-num {
+  font-size: 10px;
+  color: var(--text-muted);
+  min-width: 22px;
+  flex-shrink: 0;
+}
+
+.nav-chapter.missing .ch-num { opacity: 0.5; }
+
+.nav-chapter .ch-label { flex: 1; }
+
+.nav-chapter .ch-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+.nav-chapter.available .ch-dot { background: var(--accent); }
+.nav-chapter.missing   .ch-dot { background: var(--border); }
+
+/* ── MAIN CONTENT ── */
+#content {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* index page */
+.index-hero {
+  width: 100%;
+  max-width: var(--content-max);
+  padding: 60px 40px 40px;
+}
+
+.index-hero h1 {
+  font-size: 36px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.index-hero .byline {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+
+.coverage-bar {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+}
+
+.coverage-bar .bar-outer {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.coverage-bar .bar-inner {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.coverage-bar .pct { color: var(--accent); font-weight: 700; }
+.coverage-bar .label { color: var(--text-muted); }
+
+.index-part {
+  margin-bottom: 36px;
+  max-width: var(--content-max);
+  width: 100%;
+  padding: 0 40px;
+}
+
+.index-part h2 {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.index-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.index-chapter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.12s;
+}
+
+.index-chapter.available {
+  color: var(--text);
+}
+
+.index-chapter.available:hover { background: var(--surface2); }
+
+.index-chapter.missing {
+  color: var(--missing);
+  cursor: default;
+  pointer-events: none;
+}
+
+.index-chapter .ch-badge {
+  font-size: 10px;
+  font-weight: 700;
+  width: 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.index-chapter.available .ch-badge { color: var(--accent); }
+.index-chapter.missing   .ch-badge { color: var(--missing); }
+
+.index-chapter .ch-title { flex: 1; }
+
+.index-chapter .ch-status {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.index-chapter.available .ch-status {
+  background: rgba(200, 169, 110, 0.15);
+  color: var(--accent);
+}
+
+.index-chapter.missing .ch-status {
+  background: var(--surface2);
+  color: var(--missing);
+}
+
+.index-chapter .ch-subs {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── CHAPTER CONTENT ── */
+.chapter-wrap {
+  width: 100%;
+  max-width: var(--content-max);
+  padding: 48px 48px 80px;
+}
+
+.chapter-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  gap: 12px;
+}
+
+.chapter-nav-bar a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.12s, color 0.12s;
+}
+
+.chapter-nav-bar a:hover { background: var(--surface2); color: var(--text); }
+.chapter-nav-bar .center { color: var(--text-muted); }
+
+/* Reset old Word HTML styles inside chapter body */
+.chapter-body * {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  line-height: 1.75 !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  max-width: 100% !important;
+}
+
+.chapter-body p, .chapter-body td, .chapter-body li, .chapter-body span {
+  font-size: 15px !important;
+}
+
+/* Promoted headings — these were MsoHeading9/8/7 or large bold red text */
+.chapter-body h2.ch-heading {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: var(--accent2) !important;
+  margin: 32px 0 12px !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.02em;
+  border: none !important;
+}
+
+.chapter-body h3.ch-heading {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--accent) !important;
+  margin: 24px 0 8px !important;
+  line-height: 1.35 !important;
+  border: none !important;
+}
+
+/* Any remaining un-promoted MSO heading classes */
+.chapter-body .MsoHeading7,
+.chapter-body .MsoHeading8,
+.chapter-body .MsoHeading9 {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--accent) !important;
+}
+
+/* Strip color from inline spans inside headings — heading color takes over */
+.chapter-body h2.ch-heading *,
+.chapter-body h3.ch-heading * {
+  color: inherit !important;
+  font-size: inherit !important;
+}
+
+/* Preserve red accent color on inline body text (section labels etc.) */
+.chapter-body [style*="color:red"],
+.chapter-body [style*="color: red"] {
+  color: var(--accent2) !important;
+}
+
+.chapter-body img {
+  max-width: 100%;
+  height: auto !important;
+  display: block;
+  margin: 20px auto;
+  border-radius: 4px;
+}
+
+.chapter-body table {
+  border-collapse: collapse;
+  width: 100% !important;
+  border: none !important;
+}
+
+.chapter-body td, .chapter-body th {
+  vertical-align: top;
+  padding: 4px 8px;
+  border: none !important;
+}
+
+.chapter-body p {
+  margin-bottom: 0.85em;
+  text-align: justify;
+}
+
+/* Named anchors (jump targets) — not links, no underline */
+.chapter-body a[name]:not([href]) {
+  color: inherit !important;
+  text-decoration: none !important;
+  pointer-events: none;
+}
+
+/* Real navigation links */
+.chapter-body a[href] {
+  color: var(--accent) !important;
+  text-decoration: underline;
+}
+
+/* video placeholder */
+.video-placeholder {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 20px 0;
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.video-placeholder .icon { font-size: 24px; }
+
+/* legend on index */
+.legend {
+  display: flex;
+  gap: 20px;
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  max-width: var(--content-max);
+  width: 100%;
+  padding: 0 40px;
+  align-items: center;
+}
+
+.legend .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.legend .dot.av { background: var(--accent); }
+.legend .dot.mi { background: var(--border); }
+
+/* ── TOP BAR (mobile + desktop) ── */
+#topbar {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  z-index: 200;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#topbar-menu-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#topbar-menu-btn:active { background: var(--surface2); }
+
+#topbar-title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none;
+}
+
+#theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.12s, color 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#theme-toggle:active { background: var(--surface2); }
+
+/* Desktop: show toggle inside the nav header instead */
+#nav-theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.12s, color 0.12s;
+  margin-top: 10px;
+}
+
+#nav-theme-toggle:hover { background: var(--surface2); color: var(--text); }
+
+/* Mobile nav drawer */
+#nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 299;
+}
+
+#nav-overlay.open { display: block; }
+
+#nav.drawer {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 300;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+  width: min(300px, 85vw);
+  box-shadow: 4px 0 24px rgba(0,0,0,0.4);
+}
+
+#nav.drawer.open {
+  transform: translateX(0);
+}
+
+@media (max-width: 860px) {
+  #topbar { display: flex; }
+
+  body { padding-top: var(--topbar-h); }
+
+  /* nav becomes a drawer on mobile */
+  #nav {
+    height: 100%;
+    position: fixed;
+  }
+
+  /* desktop theme toggle hidden on mobile (use topbar one) */
+  #nav-theme-toggle { display: none; }
+
+  .chapter-wrap { padding: 24px 18px 80px; }
+  .index-hero   { padding: 28px 18px 24px; }
+  .index-part   { padding: 0 18px; }
+  .legend       { padding: 0 18px; }
+
+  .index-hero h1 { font-size: 26px; }
+
+  .coverage-bar { flex-wrap: wrap; gap: 8px; }
+  .coverage-bar .bar-outer { min-width: 100%; order: 3; }
+
+  .chapter-nav-bar { font-size: 13px; }
+  .chapter-nav-bar a { padding: 8px 6px; }
+
+  .chapter-nav-bar a { padding: 8px 4px; font-size: 12px; }
+}
+
+@media (min-width: 861px) {
+  /* desktop: topbar hidden, toggle lives in sidebar */
+  #topbar { display: none; }
+  #theme-toggle { display: none; }
+  #nav.drawer { transform: none; position: sticky; }
+  #nav-overlay { display: none !important; }
+}
+</style>
+
+</head>
+<body>
+<!-- Mobile top bar -->
+<div id="topbar">
+  <button id="topbar-menu-btn" aria-label="Open menu">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/>
+    </svg>
+  </button>
+  <a id="topbar-title" href="index.html">Squash in the Veins</a>
+  <button id="theme-toggle" aria-label="Toggle theme">
+    <span class="theme-btn-icon">☀️</span>
+    <span class="theme-btn-label">Light</span>
+  </button>
+</div>
+<!-- Mobile overlay -->
+<div id="nav-overlay"></div>
+<nav id="nav" class="drawer">
+
+      <div id="nav-header">
+        <a href="index.html">
+          <div id="nav-title">Squash in the Veins</div>
+          <div id="nav-subtitle">Egyptian Squash Federation — c. 2001</div>
+        </a>
+        <button id="nav-theme-toggle" aria-label="Toggle theme">
+          <span class="theme-btn-icon">☀️</span>
+          <span class="theme-btn-label">Light</span>
+        </button>
+      </div>
+      <div id="nav-search">
+        <input id="nav-search-input" type="text" placeholder="Filter chapters…" autocomplete="off">
+      </div>
+      <div id="nav-body">
+    
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 1 — THE RACKET & TECHNIQUE <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 1a.html"><span class="ch-num">1A</span><span class="ch-label">PROLOGUE</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1B</span><span class="ch-label">GET TO GRIPS</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 1c.html"><span class="ch-num">1C</span><span class="ch-label">TECHNIQUE- That's Magic</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1D</span><span class="ch-label">Errors often committed by players, and their corresponding solutions</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1E</span><span class="ch-label">THE BACKHAND</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1F</span><span class="ch-label">Errors often committed by players, and their corresponding solutions</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 1h.html"><span class="ch-num">1H</span><span class="ch-label">TOP SECRET</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 1j.html"><span class="ch-num">1J</span><span class="ch-label">IS IT RIGHT TO ALWAYS USE THE CORRECT FOOT?</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1K</span><span class="ch-label">Why do top players often use the &quot;incorrect&quot; foot?</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1M</span><span class="ch-label">Avoiding the disadvantages of such positions</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 2 — CALLING THE SHOTS <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">2A</span><span class="ch-label">CALLING THE SHOTS</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 2b.html"><span class="ch-num">2B</span><span class="ch-label">THE CROSS-COURT</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">2C</span><span class="ch-label">THE DROP SHOT</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">2D</span><span class="ch-label">Forehand Drop from the T</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">2E</span><span class="ch-label">The Drop-Shot from the front court ( the counter drop )</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">2F</span><span class="ch-label">The Drop-Shot off the back wall</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 3 — ADVANCED SHOTS <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">3A</span><span class="ch-label">The Cross-Court Drop</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3B</span><span class="ch-label">THE SIDE-WALL BOAST</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3C</span><span class="ch-label">The Backhand Boast</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3D</span><span class="ch-label">The Boast played at the front court</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3E</span><span class="ch-label">THE LOB</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3F</span><span class="ch-label">The Forehand Lob From the back Court</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3G</span><span class="ch-label">THE MID-WALL DROP</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3H</span><span class="ch-label">THE KILL-SHOT</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 4 — THE VOLLEY & BACK CORNERS <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 4a.html"><span class="ch-num">4A</span><span class="ch-label">THE VOLLEY</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4B</span><span class="ch-label">The Cross-Court played on the volley</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4C</span><span class="ch-label">The Volley Drop</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4D</span><span class="ch-label">The Cross-Court Volley Drop</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4E</span><span class="ch-label">The Volley Boast</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4F</span><span class="ch-label">The Lob played on the volley</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4G</span><span class="ch-label">THE BACK CORNERS</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4J</span><span class="ch-label">Getting beginners started- forehand side</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4H</span><span class="ch-label">THE SERVICE</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4K</span><span class="ch-label">Practising the Return of Serve</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 5 — MOVEMENT <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">5A</span><span class="ch-label">PREPARE TO MOVE</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5B</span><span class="ch-label">A more difficult example- for advanced players</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5C</span><span class="ch-label">Movement to the back and returning to the middle- for beginners</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5D</span><span class="ch-label">Back court movement- for advanced players</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5E</span><span class="ch-label">Retrieving the power drive</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5F</span><span class="ch-label">Responding to a cross-court</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 5g.html"><span class="ch-num">5G</span><span class="ch-label">DYNAMIC EQUILIBRIUM</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 6 — PHYSICAL CONDITIONING <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">6A</span><span class="ch-label">PHYSICAL CONDITIONING</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6B</span><span class="ch-label">On court power training</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6C</span><span class="ch-label">Exercises for the various muscles and muscle groups of the upper body</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6D</span><span class="ch-label">The deltoids</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6E</span><span class="ch-label">The dorsal muscles</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6F</span><span class="ch-label">The lumbar muscles</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6G</span><span class="ch-label">The shape of an upper body session</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6H</span><span class="ch-label">LARGE MUSCLE GROUP TOTAL-BODY-SET-TRAINING</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 7 — TACTICS <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">7A</span><span class="ch-label">PLYOMETRIC TRAINING</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7B</span><span class="ch-label">QUICK FEET - TRAINING FOR RAPID FOOT MOVEMENT</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7C</span><span class="ch-label">SETTING UP A TRAINING PROGRAM</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7D</span><span class="ch-label">ADVISE ON TRAINING AND PRACTISE FOR CLUB PLAYERS-</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7E</span><span class="ch-label">STRETCHING TO STRETCH YOUR OPPONENT</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7F</span><span class="ch-label">MOBILITY</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 8 — PSYCHOLOGY & TRAINING <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 8a.html"><span class="ch-num">8A</span><span class="ch-label">DECEPTION</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8B</span><span class="ch-label">Using The Body</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8C</span><span class="ch-label">Deceptive Variations Per Type of Shot</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8D</span><span class="ch-label">The Drop as the Primary Shot</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8E</span><span class="ch-label">From the front court</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8G</span><span class="ch-label">On the volley</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8H</span><span class="ch-label">The Boast as the Primary Shot</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part">
+<div class="nav-part-title">PART 9 — THE COMPLETE PLAYER <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 9a.html"><span class="ch-num">9A</span><span class="ch-label">Introduction</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 9b.html"><span class="ch-num">9B</span><span class="ch-label">Pressure your opponent and recognise difficulty cues</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 9c.html"><span class="ch-num">9C</span><span class="ch-label">Not seeing is believing</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">9D</span><span class="ch-label">Crossing paths</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">9E</span><span class="ch-label">Tracing players movement for better tactical play</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available active" href="SQUASH IN THE VEINS 9f.html"><span class="ch-num">9F</span><span class="ch-label">Never change a winning game?</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 10 — APPENDIX <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">10A</span><span class="ch-label">GAME PSYCHOLOGY- Its all in the head</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">10B</span><span class="ch-label">MAKING THE MOST OUT OF YOUR PRACTISE GAMES</span><span class="ch-dot"></span></a>
+</div></div>
+</div></nav>
+<div id="content">
+
+<div class="chapter-wrap">
+  
+<div class="chapter-nav-bar">
+  <a href="SQUASH IN THE VEINS 9c.html">← Not seeing is believing</a>
+  <span class="center"><a href="index.html">↑ Index</a></span>
+  <span style="opacity:0.3">Next →</span>
+</div>
+  <div class="chapter-body">
+    <div class="Section1">
+
+<table border="0" cellspacing="0" cellpadding="0" style="margin-left:9.35pt;
+ border-collapse:collapse;border:none;
+ mso-padding-alt:0cm 3.1pt 0cm 3.1pt">
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText" style="mso-outline-level:1"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText" style="mso-outline-level:1"><b><span style="font-size:
+  14.0pt;mso-bidi-font-size:10.0pt;color:red;mso-bidi-font-style:italic">Never
+  change <a name="a winning game?">a winning game?<o:p></o:p></a></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><i style="mso-bidi-font-style:normal"><span style="color:silver"><o:p></o:p></span></i></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">For many years, this has been
+  repeated as an affirmation, and not as a question. So why the question mark?<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">A winning game is a rather
+  subjective matter. A winning tactical scheme may work well, but will probably
+  not work forever. As the pattern is repeated, and the opponent understands
+  the players intentions, conditions change. The opponent will probably become
+  more competent at making the right response. He will also have a game plan of
+  his own to disrupt that of the player. Therefore, a smart player will change
+  a winning game when he senses it being less effective. He should have
+  alternate plans ready, and understand why this new playing pattern will work.
+  When he attains success with this second pattern, he could switch back to the
+  original plan. This would again catch the opposition by surprise. If he is
+  capable, a third scheme could be used later to keep the rival on the
+  defensive.<span style="mso-spacerun: yes">  </span>The important point to
+  make is, never change just for the sake of change, or adopt other strategies
+  without knowing the specific outcome.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText" style="mso-outline-level:1"><b><span style="color:red;
+  mso-bidi-font-style:italic">A match is never over until the last point has
+  ended and you shake hands</span><span style="color:black;mso-bidi-font-style:
+  italic">.</span><span style="color:red;mso-bidi-font-style:italic"><o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><i style="mso-bidi-font-style:normal"><span style="color:silver"><o:p></o:p></span></i></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">You would do <a name="well to truly">well to truly
+  </a> believe this without having to learn
+  it the hard way. An incredible amount of matches are won after a player
+  trails behind and is perhaps two games down and one point away from defeat.
+  On the other hand, an endless number of matches have been lost despite having
+  gained match point. These are facts. Keep them in mind when thinking tactics.<o:p></o:p></span></p>
+  <p class="MsoBodyText"><span style="color:silver"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+  <p class="MsoBodyText"><span style="color:silver">I have often come across
+  players who make a slip of the tongue, and say things like, I won the first
+  game 8/2. Amazing, but a sentence like that really does say so much. The
+  vast majority of players really think that they have won when they arrive at
+  8. Do not make this mistake. When you get to 8 in every game, concentrate and
+  fight harder.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText" style="mso-outline-level:1"><b><span style="font-size:
+  14.0pt;mso-bidi-font-size:10.0pt;color:red;mso-bidi-font-style:italic">When
+  to speed <a name="up the pace?">up the pace?</a><o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Increasing the pace of a
+  rally could be carried out for a few seconds or for the whole of its
+  duration. When the pace has been increased for several consecutive rallies,
+  then the pace of the game has risen. You should try to pick up the pace to
+  see if you could allow your opponent less time to react. (Make sure you have
+  seen the section on </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a href="squash in the veins 9b-2.html#time interval"><span style="color:aqua;text-decoration:none;text-underline:none">time int<span style="mso-bookmark:_Hlt527869606">e</span>rval betwe<span style="mso-bookmark:
+  _Hlt509220847">e</span>n shots</span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver">.)<span style="mso-spacerun: yes">   </span>Therefore,
+  you should;<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Increase the pace whenever
+  your opponent shows signs of inability to adapt. These include, loss of
+  precision, fatigue, disturbed tactical choices, impatience and increase in
+  errors.<span style="mso-spacerun: yes">  </span><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Increase the pace as an
+  alternative to slow spells. The change could upset the opponents rhythm and
+  plans.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Increase the pace when you
+  find that you are able to speed up the rallies without losing valuable
+  precision, you may continue to do so, if the physical effort you make to
+  attack, is less than that made by the opponent to retrieve and defend.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Speed up the pace and
+  maintain accuracy, after you have had a hard rally or a series of hard
+  rallies in which your rival has suffered more.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Increase the pace in order to
+  keep your opponent on the move at a constant rhythm with little time to think
+  and position himself ideally. This is the perfect environment for holding
+  certain shots and using deception. The sudden change of timing and direction
+  will prove to be most effective. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">A player who has a good boast
+  should often raise the pace of a rally just to insert that particular shot. A
+  quick and accurate boast played within the context of a fast rally is ideal
+  to make the opponent stop, start, change direction and stretch. This is the
+  kind of movement that will tire the opponent and wear him down. Such
+  treatment may well cause the opponent tactical problems and keep him on the
+  defensive.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="mso-spacerun: yes"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText" style="mso-outline-level:1"><b><span style="font-size:
+  14.0pt;mso-bidi-font-size:10.0pt;color:red;mso-bidi-font-style:italic">Short <a name="and long-term tactics">and long-term tactics</a></span></b><i style="mso-bidi-font-style:
+  normal"><span style="color:black">.</span><span style="color:red"><o:p></o:p></span></i></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Short-term tactics involve
+  the choice of shot to be made at the moment, and the construction of the
+  rally. Many of the concepts explained above involve short-term decisions.
+  Short-term tactics will often be adopted, knowing that their real value shall
+  be evident later on. Long-term tactics could be viewed as the scenario which
+  a player wishes to achieve at a latter stage of the match.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText" style="mso-outline-level:1"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText" style="mso-outline-level:1"><span style="color:silver">In
+  a hard, well-balanced match, sound short-term choices may seem ineffective
+  until the match reaches an advanced stage. On the other hand, if poor
+  short-term tactical play is created, its disappointing outcome is soon
+  evident. </span><span style="color:red">Time
+  intervals between shots</span><span style="color:silver">, and </span><span style="color:red">crossing paths</span><span style="color:silver">, for
+  example, can be identified as short-term tactics. Long-term tactics are seen
+  when a player sticks to a game pattern for a relatively long time, and makes
+  changes only when he has achieved his objective.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText" style="mso-outline-level:1"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Very gifted players have
+  often adopted a clear example of one type of long-term tactic, during
+  relatively easy matches in the first round or two of a tournament. An
+  incredible demonstration of skill and deception leaves the opponent puzzled
+  and unable to read the game. Having made the opponent run around, and
+  rendered slower, such players would take further advantage of the loose shots
+  that come their way. The opponent loses all confidence and is unable to
+  defend. Keen viewers will have seen players like Qamar Zaman, Rodney Martin,
+  and lately Jonathan Power, do so, time and time again. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">A more common tactic seen
+  practised by great champions such as Geoff Hunt, Jahanghir Khan, Jansher Khan,
+  and lately, Peter Nicole, is the long tough first game. After a hard game 30
+  minutes or more, the opponent breaks down physically and mentally. The
+  message put across from the beginning is you will have to fight me like this
+  for two and a half hours if Im going to be beaten. Usually the second and
+  third games last far less.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">This long-term tactic may
+  have its effect at the end of every game. A player may keep the rallies long
+  and hard for the first 20 minutes of each game. During these 20 minutes, the
+  opponent is made to work hard, and is given very few opportunities to attack.
+  The opponents heart rate is made to build up to uncomfortable levels. The
+  player would then go into the phase of increasing the pace, for an all out
+  attack during the last few points. At this point, the opponent no longer
+  believes in being able to invert the situation. The pressure has been
+  consistent and overwhelming. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">To construct effective
+  long-term tactics, a player must have a great deal of discipline. He must
+  know the fundamentals, and stick to them. When making short-term tactical
+  choices, he must have a vision of where they fit in, and how they relate to
+  the global picture of long-term objectives. If you would like to know more,
+  or have any questions regarding this subject, e-mail me at </span><span style="color:aqua"><a href="https://web.archive.org/web/20230424060247/mailto:hesham@shotsquash.com"><span style="color:aqua">hesham@shotsquash.com</span></a></span><span style="color:silver"> <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText" style="mso-outline-level:1"><b><span style="font-size:
+  14.0pt;mso-bidi-font-size:10.0pt;color:red;mso-bidi-font-style:italic">Winning
+  the important points</span></b><b><span style="font-size:14.0pt;mso-bidi-font-size:
+  10.0pt;color:black;mso-bidi-font-style:italic">.</span></b><b><span style="font-size:14.0pt;mso-bidi-font-size:10.0pt;color:red;mso-bidi-font-style:
+  italic"> <o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver"><a name="Every point is important">Every point is
+  important</a>, but
+  some are really decisive. The big points are what make the difference between
+  winning and losing. However, that does not imply
+  that only the final points of a game or match are important.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">-At the start of a match for
+  example, a player may be nervous and have some breathing problems. He should
+  try to relax and think that his opponent is probably feeling just the same.
+  Instead of worrying about himself, he should try to make his rivals breathing
+  problems even greater, by making him work hard.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">-The first points of a match
+  may well determine which player is able to create a pattern and dominate. The
+  start of a match is also a confidence builder or breaker. Therefore, accurate
+  preparation is vital.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">-Take advantage of patches
+  where an opponents confidence sags. Be even tougher and drive through his
+  weakness.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">-Take advantage of error
+  streams. You will often find that at times, an opponent will make one error
+  after the other. Do not be drawn into allowing yourself a breather and
+  relaxing, or the luxury of trying your luck with risky shots.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">-When the opponent gets angry
+  with himself, be very careful, it can be contagious. Keep focused and take
+  maximum advantage of his negative attitude.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">-Needless to say, points
+  towards the end of a game or match are most important. Try to confront them
+  by focusing so hard on the game plan and what you should do, as to completely
+  forget the score. There is no sense in thinking I need just one more point.
+  Think how you should play the rally instead. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">-Never relax when you are way
+  ahead on points and near match ball. Tons of matches have been lost when
+  almost won. Remember that your opponent will probably fight for his life at
+  that stage. He cannot afford to let go. If you do not put in your best
+  effort, you may see the gap narrow down dramatically. This could ruin your
+  concentration and affect your performance, leading to more points lost.
+  Before you know, it could be the game or match lost.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">-After a hard long game,
+  which you have snatched from your opponent, take further advantage. After the
+  break, he may be still regretting his loss and not regain his concentration
+  and determination. Come out with a punishing attitude and take the opening
+  points. Put yourself on track to a new lead. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">-Make the most possible
+  effort to win the longest, most punishing rallies. Taking these points will
+  make you feel good and give you a great psychological and physical boost. The
+  looser will feel much more tired. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">-Strive to win the rally,
+  which follows an exceptionally tough one. This is the moment to prove many
+  things, and send the message through. You will be saying that you are tougher
+  and determined not give away any presents. This is your chance to break the
+  adversary. If the opponent does not produce a fight, remain determined and
+  wait to win the next hard rally as soon as it arrives.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText" style="mso-outline-level:1"><b><span style="font-size:
+  14.0pt;mso-bidi-font-size:10.0pt;color:red;mso-bidi-font-style:italic">When <a name="to use deception?">to use
+  deception?</a><o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><i style="mso-bidi-font-style:normal"><o:p></o:p></i></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">In the section on deception,
+  a comprehensive explanation provides an answer to this question. A clear
+  statement is made on the use and overuse of deceptive tactics, the effects of
+  misleading the opponent, and the importance of demonstrating precision. If you
+  do not remember the issues covered, reading the section again is highly
+  recommended. Go back by </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a href="SQUASH IN THE VEINS 8a.html#not only to play"><span style="color:aqua;text-decoration:none;text-underline:none">clicki<span style="mso-bookmark:_Hlt509221403">n</span><span style="mso-bookmark:_Hlt527882333">g</span><span style="mso-bookmark:_Hlt509371482"> </span><span style="mso-bookmark:_Hlt509221442">h</span>ere</span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver">.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">However, talking of tactics,
+  we may add the following here. It would be very useful to think of every
+  imaginable position and situation on court and think how the deceptive shot
+  from that particular position could offer an advantage. For example, if a
+  player is battling for the T and both players have been forcing each other to
+  the backcourt, an occasional deceptive shot as explained </span><span style="mso-bookmark:
+  _Hlt527204890"></span><a href="SQUASH IN THE VEINS 8c.html#the cross-court as the primary"><span style="mso-bookmark:_Hlt527204890"><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua;text-decoration:
+  none;text-underline:none">h<span style="mso-bookmark:_Hlt509222070">e</span><span style="mso-bookmark:_Hlt509371513"><span style="mso-bookmark:_Hlt509371614"></span>r</span><span style="mso-bookmark:_Hlt509222255">e</span></span></i></b></span></a><![if !supportNestedAnchors]><![endif]><span style="color:silver">, may give him
+  an advantage. Try learning to select the right moment and not overuse
+  deception.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">A deceptive shot could also
+  be used as a winner in a few specific situations. In a rally where both you
+  and your opponent, or at least your opponent has worked very hard, the legs
+  become heavy and reflexes are a little slower. When you find yourself well
+  positioned to wrong-foot the adversary, go for it. This ploy will be most
+  effective if you have fought out the rally with hard, basic squash. The
+  sudden change in style will leave the sluggish opponent paralysed. The logic
+  behind this is that a tiered opponent may well be taking his last step
+  towards the T while you are already on the ball. The opponent committed to
+  move in the Ts direction could be easily wrong-footed. Hence, the statement
+  of advise at the beginning of the tactics section- </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a href="squash in the veins 9a-2.html#be on the T"><span style="color:aqua;text-decoration:none;text-underline:none">Be on the T b<span style="mso-bookmark:_Hlt509373090">e</span>fore your o<span style="mso-bookmark:
+  _Hlt509373014"><span style="mso-bookmark:_Hlt509373021"></span>p</span>ponent
+  is on <span style="mso-bookmark:_Hlt509372832"></span>your shot.</span></a><![if !supportNestedAnchors]><![endif]> <span style="mso-spacerun: yes">    </span><o:p></o:p></span></i></b></p>
+  <p class="MsoBodyText"><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></i></b></p>
+  <p class="MsoBodyText"><span style="color:silver">During the late stages of a
+  match against a heavily built, or muscular player, deceptive shots could be
+  outright winners. A tired, heavy player will always find it hard to suddenly
+  change direction. Some players will save their best and most reliable
+  deceptive shots for the very last points of a game. Their favourite piece of
+  trickery would launch them into a favourable position and leave the opponent
+  wondering if there is more to come.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">You may also go back to the
+  tactical sections entitled </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a href="squash in the veins 9a-2.html#practical talk"><span style="color:aqua;text-decoration:none;text-underline:none">Prac<span style="mso-bookmark:_Hlt509372056"><span style="mso-bookmark:_Hlt509372060"></span>t</span>i<span style="mso-bookmark:_Hlt509372129"><span style="mso-bookmark:_Hlt509372139"></span>c</span>al
+  talk</span></a><![if !supportNestedAnchors]><![endif]></span><span style="color:silver">,</span><span style="color:aqua"> <a href="squash in the veins 9b-2.html#time interval"><span style="color:aqua;text-decoration:none;text-underline:none">Time in<span style="mso-bookmark:_Hlt527882590">t</span>erval<span style="mso-bookmark:
+  _Hlt509372299">s</span> betwee<span style="mso-bookmark:_Hlt509372210">n</span>
+  <span style="mso-bookmark:_Hlt509373201"></span>shots</span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver">,
+  and </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:
+  normal"><span style="color:aqua"><a href="squash in the veins 9c-2.html#_above,_squash_is"><span style="color:aqua;text-decoration:none;text-underline:none">Not seeing is <span style="mso-bookmark:_Hlt509372373">b</span>elieving</span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver">,
+  to see how deception is blended into a game.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText" style="mso-outline-level:1"><b><span style="color:red;
+  mso-bidi-font-style:italic"><a name="Do not follow your">Do not follow your</a> opponents style of play or
+  always try to thwart his best efforts</span><span style="color:black;mso-bidi-font-style:italic">.</span><span style="color:red;mso-bidi-font-style:italic"><o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">How many times has a coach
+  seen this happen? The opponent suddenly starts playing short from every part
+  of the court, and his player promptly follows without giving a second
+  thought. The opponent may have surprised the player for a few points and
+  managed to get away with it, but he may well come up with a line of errors,
+  with all the risk he is taking. Nevertheless, the player instead of adhering
+  to sound tactics begins to do the same. Sooner or later, both players will be
+  making many errors and neither will take advantage of the tactical mistake. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Another situation, which is
+  often repeated, is to see one player hacking the ball as hard as he can, only
+  to be followed by the other. Before being drawn into a hard-hitting sideshow,
+  evaluate the accuracy of the other persons shots. If they are loose, or
+  often loose, use this extra pace to your advantage by taking the ball early,
+  but hitting slow and accurately. If the other players shots are very
+  accurate and you are unable to match that, then a precise slow game or of
+  variable pace should do the trick.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Watching expert players on court is a good learning experience. We
+  have often seen very good players in considerable difficulty during the
+  middle section of a game, only to watch them come through on top at the end.
+  The opponent may be attacking at a ferocious pace and ending the rallies with
+  exceptional winners. However, our experienced player sticks to the steady,
+  solid stuff. He is not flustered or urged to take greater risks. He knows
+  that the rival cannot sustain that type of effort for more than a series of
+  points. He also knows that when the big points at the end of the game are at
+  stake, the opponents exceptional winners will fade away.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal"><![if !supportEmptyParas]>&nbsp;<a name="knowing your opponent">knowing
+  your opponent</a><![endif]><span style="color:silver;mso-ansi-language:EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <h3><span style="font-size:18.0pt;mso-bidi-font-size:10.0pt;color:red"><a name="KNOWING YOUR">KNOWING
+  YOUR</a> OPPONENT<o:p></o:p></span></h3>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver;mso-ansi-language:EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">The variety
+  of styles and abilities inherent to each individual, make the opponent an
+  even more interesting subject. They come in all shapes and sizes, speeds,
+  strengths and weaknesses, and character. Only
+  observation and understanding of the adversary will make us feel more secure.
+  Playing against an unknown quantity is a hard task. Careful analysis would
+  help us shape our tactical decisions and playing style according to the
+  competing players qualities.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <h6><span style="font-size:14.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
+  EN-GB;font-style:normal;mso-bidi-font-style:italic"><a name="Physical traits and">Physical traits and</a>
+  movement qualities<o:p></o:p></span></h6>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></i></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">Probably,
+  these physical aspects are the quickest to recognise and play a fundamental
+  role in adopting the required tactics. Any player will definitely look
+  carefully at his opponent and notice if he is tall or short, long legged or
+  not, broad or narrow shouldered, heavy or light. He may also notice if the
+  other player is muscular or thin, lean or a little fat. All this information
+  will give him a general idea as to how this other player should move on
+  court.<span style="mso-spacerun: yes">  </span><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">The next step
+  would be to confront that initial valuation with the opponents performance
+  on court. He should put his opponent to the test, to check his promptness off
+  the T, his speed and stretching ability, and his use of the legs to go down
+  to the ball and back to the middle. It would be important to notice his
+  ability to move from side to side when volleying and note how he breathes at
+  the end of a long hard rally. A clever player should also understand if the
+  opponent seems effortless in twisting and changing direction. He observes his
+  footwork for precision and co-ordination, and most importantly notes his
+  equilibrium while moving. A player should know the answer to many questions
+  regarding his rival. Does the opponent rely on big powerful steps, or quick,
+  agile ones? Does he show signs of fatigue after intense bursts of energy or
+  after prolonged medium paced rallies? All these elements should be decoded
+  and stored in mind.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <h6><span style="font-size:14.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
+  EN-GB;font-style:normal;mso-bidi-font-style:italic">Technical skills <a name="and favourite shots">and favourite shots</a><o:p></o:p></span></h6>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></i></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">Discovering
+  the opponents racket skills and ball control is vital for the player to
+  shape his playing pattern or rally construction. Knowing the attackers favourite
+  shots would only help the player keep him on the defensive. When the opponent
+  goes for his best shots the player would be ready to retrieve. The player
+  must test the others ability to play at a fast pace and find out if his
+  preference is for slower rallies. Finding out if he has a good counter-drop
+  or rather prefers to slam the ball to the back will determine the short shots
+  adopted by the player, and the successive position acquired on the T. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">To make
+  matters simple, let us adopt a question and answer dialogue.<span style="mso-spacerun: yes">  </span>Hypothetical opponents with particular
+  traits are the question. The answer would be some brief words of advise on how to play against them.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <h1><span style="font-size:14.0pt;mso-bidi-font-size:10.0pt;color:red">Technical
+  and physical <a name="characteristics combined">characteristics combined</a><o:p></o:p></span></h1>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver;mso-ansi-language:EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:red">My opponent is tall and thin. <a name="He plays very good">He plays very good
+  </a> shots to the backcourt, but his
+  short game is not so good. He hardly uses the lob and sidewall boast. He runs
+  quite a lot, but is not very quick and often hangs back. He uses quick steps
+  to reach the ball, but his legs are not so strong.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">As a start, you will have to
+  match his long shots to the back in order to get your fair share of T
+  possession. You may do so by trying to volley to the backcourt. So, be ready
+  to move into a volleying position when you have played a powerful shot and
+  stretched him in one of the back corners. Your opponent is not very quick, as
+  you say, so you should win the volleying match. By picking up the pace and
+  playing deep, he will revert to stepping slightly back off the T. This is the
+  moment to stretch him to the front with a good boast  second bounce in the
+  nick. As he is fond of hitting to the back and hardly uses the lob, get your
+  racket ready to receive a cross-court or drive. His probable answer will be a
+  cross-court as he should reach your boast at the last moment. Try to respond
+  with a hard drive down the wall and get him running.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">When you manage to keep him
+  behind, go for your drop shots on every occasion. His lack of leg strength
+  will show, when you make him go down often to retrieve those drops. Also try
+  to make full use of the mid-wall drop. Slicing the ball firmly will keep the
+  ball low. With his tall build and relatively week legs, this shot could be
+  his nightmare. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:red;mso-ansi-language:EN-GB">My opponent is
+  tall and lightly built. <a name="He loves to volley almost">He loves to volley almost
+  </a>everything, but is not well co-ordinated and balanced when he does so.
+  However, I have never seen him out of breath. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">You have
+  never seen him with breathing problems because he never allows the rallies to
+  last long enough. His volleys are often winners, but he probably hits a good
+  number of tins. The fact that he is not always well co-ordinated and balanced
+  will penalise his precision and often leave him exposed to counter attack.
+  So, get ready to move in quick and counter-drop or hit the ball hard through
+  the gap he has left open. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">Also, try to
+  test his fitness by keeping the rally going a few times. However, while
+  driving or cross-courting from the back, avoid making the ball go past him at
+  shoulder level. Either keep it hard and low, or loft it very high. He may
+  show signs of fatigue and make more errors after such long rallies. When he
+  is tired, the mid-wall drop and kill shot would cause him serious problems,
+  but do not attempt these unless you can play them well.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></i></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:red;mso-ansi-language:EN-GB">My opponent is
+  tall and lightly built. <a name="He has a very good drop shot">He has a very good drop
+  shot </a> from almost every part of the court, but admittedly, he is quite slow
+  especially to the front. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">This opponent
+  is probably not the best of rally players in the world and loves to take
+  risks. He is probably not capable of concentrating for extended lengths of
+  time. You will have to begin by taking him into your game and creating long
+  rallies, but while doing so, take a position further up on the T and be ready
+  for anything short. At the beginning of every rally, respond to his short
+  shots with hard drives and cross-courts. When you have done that several
+  times, insert the counter drop once or twice. Then go back to hitting hard
+  from the frontcourt again.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">Within a long
+  rally, you may test him with a high lob, even played from the backcourt. You
+  can be pretty sure that he will go for the volley drop. So, be ready to move
+  in and counter drop. Then you could repeat the sequence a little latter and
+  play a deceptive delicate mid-wall drop.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:red;mso-ansi-language:EN-GB">My opponent is
+  tall and lightly built. <a name="His speciality is hitting">His speciality is hitting</a>
+  the ball hard and low. He very often <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:red;mso-ansi-language:EN-GB">goes for the
+  kill shot and does it well. He isnt the fittest of players though.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">Long term
+  tactics and percentage squash are the answer to beat this fellow. Have your
+  legs and reflexes ready to retrieve, and keep your eyes coolly but widely
+  open. Apart from sticking to basics and trying to play solid squash, try not
+  to let your long shots bounce back out of the rear corners, as this would be
+  fuel for his power play. Your waiting game will wear him out and render him
+  the victim of his own mistakes. When you sense that he may be a little tired,
+  occasionally respond to his kill shots with a boast. This shot will often
+  catch him standing back. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:red;mso-ansi-language:EN-GB">My opponent is
+  of average build but quite muscular and powerful. <a name="He has an attacking">He
+  has an attacking</a> style and is very quick. He has an excellent counter drop.
+  He never uses the lob as he has an aggressive style. He never seems to get
+  tired of sprinting time and time again, but I have seen him breathless at the
+  end of long matches.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">Here too, you
+  have an opponent that must be taken the full distance. You would also be wise
+  to slow the game down to contrast his style and counter his efforts to speed
+  the pace. Dont be drawn into a hard-hitting match. Use powerful shots rarely
+  and only when they serve you best. Try to make the rallies last and while
+  doing so, get him working by reaching for your wide cross-courts and very
+  high shots down the wall. When you send him short, be ready for his famous
+  counter drop.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">If you want
+  to go for winners, use the kill shot. He will have less time to play good
+  counter-drops. If you see him too eager to volley, insert the boast in place
+  of the straight drive, as he may leave himself exposed. As the match grows
+  longer, be more confident and optimistic especially if you have managed to
+  make the rallies relatively slow and long. He probably can endure repetitive
+  short bursts of energy expenditure, but not the long lasting continuous
+  effort.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:red;mso-ansi-language:EN-GB">My opponent is
+  of average <a name="build but quite powerful">build but quite powerful</a>. He has an
+  attacking style, is very quick, and likes to read the game and volley a lot.
+  He can also be very clever with drop shots from the back. He has a slight
+  defect when it comes to twisting and turning, especially when moving to the
+  back.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">Even though
+  he drops well from the back, keep him there. Any opponent must be pinned to
+  the back wall if possible. Just try to observe well his stance before he
+  executes those drop shots. That way, you would have a clue about when they
+  are coming. Do not be worried by these shots. On the contrary, if you keep
+  him locked up behind for long enough, they may become his only choice.
+  Overuse of these drop shots from the back will leave him exposed to errors
+  and counter attacks.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">When playing
+  the backcourt game, use the cross-court as frequently as possible, as long as
+  you choose the right moment. His inability to change direction and move to
+  the back smoothly, will take a lot out of him. Using a deceptive wrist action
+  for the drive and cross-court from the back, would also take advantage of his
+  weakness.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify;mso-outline-level:1"><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:red;mso-ansi-language:
+  EN-GB">My opponent is of average height but a little overweight. However, <a name="he is a genius with">he is a genius with
+  </a> his racket.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">Dont get
+  into a delicate frontcourt game with this customer. Keep your shots powerful
+  and raise the pace. You shouldnt give him much time to think and position
+  himself well on the ball. Insert the boast between your fast, furious shots
+  and get him running to the front. Then be ready to drive him to the back.
+  Make him pay for every extra pound he carries. Stick to the long-term plan
+  and remain focused and optimistic, even when he pulls off his most brilliant
+  shots.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify;mso-outline-level:1"><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:red;mso-ansi-language:
+  EN-GB">My opponent is the fittest person I have seen on a squash court. He <a name="gets everything back forever">gets everything back forever</a>.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">This is your
+  ideal partner for tactical and shot practice. Think of all the tactical
+  fundamentals to get him working, and use your shots to the front. Be
+  repetitive but methodical, and make him work. There is no squash player on
+  earth does not get tired when the rallies are long and hard enough. Use deception
+  to make him change direction and waste energy. Create a simple pattern then
+  change it. When you have him running hard for several points in a row, change
+  the pace, and take more time to serve. He will lose his rhythm and cool down
+  a bit. Vary the pace again and make him sprint. This variation in intensity
+  will eventually make its mark. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:red;mso-ansi-language:EN-GB">My opponent <a name="is the fittest left-handed">is the fittest left-handed
+  </a> player I have ever played
+  against. He hits the ball very hard and keeps the pace very lively.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">So, he hits
+  the ball very hard but not necessarily very accurately. Remember the lesson
+  learnt from the section on time intervals between shots and allowing your
+  opponent more or less time? The hard-hitting rival will not necessarily allow
+  you less time. On the contrary, if you manage to volley his loose shots, he
+  is the one who will be rushed. Just remember to have a good eye hand
+  co-ordination and get your racket prepared as soon as possible.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">If he is
+  accurate during some rallies and you feel the pressure, slow the game down
+  with high lobs. Try to use some deception to keep him from constantly
+  attacking. But, use the deceptive shot when there are gaps to be utilised.
+  Frustrate him with the slow pace but hammer the ball onto his backhand. Being
+  left-handed his backhand would be on the right side of the court. You can
+  transfer play to that side then use your powerful forehand on that same side.
+  Keeping him behind you in that corner would create many opportunities for you
+  to play short shots. When you have him running, try to keep the rally long.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:red;mso-ansi-language:EN-GB">My opponent <a name="is a skilful left">is a skilful left
+  </a> hander who loves to boast, lob and
+  drop. He has immaculate footwork to the point that he seems slow when moving,
+  but does get to the ball. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">The players
+  we have here, is a neat and economical mover who likes to keep the pace
+  steady. He would love to move you around and plan his shots. You mustnt give
+  him time to do so. Increase the pace and keep it high. Attack his backhand
+  with cross-courts and volley cross-courts, and use your forehand power-drive.
+  Use deception even when you are rallying from the back, but without exposing
+  yourself with loose shots. Deception is recommended in order to give him less
+  time to think, but mainly to disrupt his accurate, economical footwork.
+  Forcing him to make adjustments and take rapid steps will disturb his
+  physical and mental composure. Also the use of a brief relatively quick swing
+  when playing drop shots could produce a similar effect. His altered footwork
+  will leave him susceptible to being out-positioned and made to run much
+  harder than he is used to. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></i></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">The above
+  examples of tactical plans could be seen as specific actions, which could be
+  inserted within a more general framework. Therefore, it is always important
+  to remember the tactical line of thinking or tactical framework explained
+  above. That is, the basic concepts are always valid until an opponent has
+  certain strengths and weaknesses that should be treated in a particular
+  manner.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <h2><b style="mso-bidi-font-weight:normal"><span style="font-size:14.0pt;
+  mso-bidi-font-size:10.0pt;color:red">Psychological <a name="traits and personality">traits
+  and personality <o:p></o:p></a></span></b></h2>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver;mso-ansi-language:EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyTextIndent" style="text-align:justify"><span style="color:
+  silver">In combination with the physical characteristics of a player, there
+  is also his/her psychological make-up. They are both interdependent and it is
+  often easy to note how a physical trait has shaped a certain aspect of the
+  personality and vice versa.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">A
+  player does not have to be a psychology professor and psychoanalyse his
+  opponent, but he must be well aware of specific details which could shape the
+  latters game. For example, a player who expresses determination must be
+  tested to see if he really remains so, even when trailing behind and tired.
+  Some players could seem determined when things are going well, but when the
+  going gets tough, they almost seem to change idea. Another example of an
+  important personal quality is patience. Some players will stick to the task,
+  even if results are not immediately evident, while other players may become
+  frustrated if they dont have things their way on a regular basis. Confidence
+  too is not a situational phenomenon. It is a fact that some people have a
+  great deal of self-confidence, while others, have almost none. Attacking a
+  player who believes to thrive on self-confidence, and forcing him into making
+  errors, could be a very effective ploy. You may encounter a player who is a
+  sensitive, sharp, shrewd thinker, or a perfectionist who has an armoury of
+  shots, which he plays, from carefully selected positions. Then there is the
+  aggressive type, who is easy to recognise, and may well demonstrate to be
+  impatient. There is also the type of player who overcomplicates situations or
+  loves to go for risky shots.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoNormal" style="text-align:justify"><span style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:EN-GB">The important
+  point is to figure out what type of brains or mentality the opponent has, and
+  what influence that could have on his game. You have to make a careful
+  assessment of what type of game environment would be ideal for him and
+  whether he is trying to produce that. It will be your job not to let him have
+  his way. You should try to impose the conditions that are suitable for you
+  and least suitable to him. Make a constant effort to interpret his thinking
+  through his actions. Get into his head, and then outsmart him. For further
+  reading on game psychology, </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span lang="IT" style="font-size:12.0pt;
+  mso-bidi-font-size:10.0pt;color:aqua"><a href="SQUASH IN THE VEINS 10a.html"><span lang="EN-US" style="color:aqua;mso-ansi-language:EN-GB;text-decoration:none;
+  text-underline:none"><span lang="EN-US">clic<span style="mso-bookmark:_Hlt527885255"><span lang="EN-US">k</span></span></span></span><span lang="EN-US" style="color:aqua;
+  mso-ansi-language:EN-GB;text-decoration:none;text-underline:none"><span lang="EN-US"> h<span lang="EN-US">e<span style="mso-bookmark:_Hlt527279739"><span lang="EN-US">r</span></span></span></span></span><span lang="EN-US" style="color:aqua;mso-ansi-language:EN-GB;text-decoration:none;text-underline:
+  none"><span lang="EN-US">e</span></span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;color:silver;mso-ansi-language:
+  EN-GB">.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText" style="mso-outline-level:1"><b style="mso-bidi-font-weight:
+  normal"><span style="font-size:14.0pt;mso-bidi-font-size:10.0pt;color:red;
+  mso-bidi-font-style:italic"><a name="The walls crumble">The walls crumble</a></span></b><span style="font-size:14.0pt;mso-bidi-font-size:
+  10.0pt;color:red;mso-bidi-font-style:italic"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:silver"><o:p></o:p></span></i></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">To us, the adversary is like
+  a worrier. He bears layers of armour and various weaponry. He has built a
+  defensive wall, or rather, walls around himself. Presumably, we too, are well
+  prepared. Hence, the start of the battle is awesome.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">However, each one of us has
+  had at least one humiliating defeat. That hateful match we never managed to
+  get into, despite the fact that, on paper, it should have been evenly
+  balanced. Every time there seemed a chance to do something about the horrid
+  situation, things never went in the right sense. Possibly at some point, we
+  lost all concentration and hope of playing decent squash.<span style="mso-spacerun: yes">  </span><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">The same could have happened
+  when confronting a theoretically superior opponent. In this case, the
+  psychological factor plays an important role. Needless to say, had there been
+  greater determination and a correct line of action from our part, the outcome
+  could have been very different.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">The one-sided match reminds
+  us of the coachs advise in the section entitled Practical talk. In that
+  scenario too, the game would have been decisively going in favour of only one
+  of the two players. So, the question here is, to what extent is the
+  disappointing outcome due to the players own failure to react adequately? <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Let us try to explore what a
+  player, on the receiving end of this harsh treatment could do. It would be
+  obvious to imagine that this player is being pinned to the backcourt and
+  cannot cope with the pace set by the opponent. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">The scenario is described
+  here with the help of a series of video clips. The player in the dark shirt
+  is unable to send his ball deep into the back corners, and is being driven
+  behind by an opponent who is keen to volley and stay in front.<span style="mso-spacerun: yes">  </span></span><b style="mso-bidi-font-weight:
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcs th wlls crmbl</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><span style="mso-spacerun: yes">   </span>His loose
+  shots allow the opponent to stay in front and move him around the court.<span style="mso-spacerun: yes">  </span></span><b style="mso-bidi-font-weight:
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcsth wls crmbl 1</em></span></span><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"><span style="mso-spacerun: yes">    </span></span><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcs th wlls crmbl 4</em></span></span><![if !supportNestedAnchors]><![endif]><span style="color:silver"><span style="mso-spacerun: yes">  </span></span></i></b><span style="color:silver">Eventually,
+  he is driven back far enough and the opponent adds accuracy to his shots to
+  produce winners.<span style="mso-spacerun: yes">   </span></span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcs th wlls crmbl 1</em></span></span><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"><span style="mso-spacerun: yes">    </span></span><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcsth wls crmbl 2</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Therefore, his first
+  objective must be to make sure his length is long enough to reach the back
+  wall. There is no point in believing to be playing a backcourt game when the
+  opponent consistently takes the ball around the service box area. The second
+  objective would be to make sure that his defensive shots adopted to slow the
+  pace, must be well directed to the back and not bounce out of the back
+  corners. The player could try to slow the pace down for a few rallies and
+  play a totally defensive game if he is not able to produce low penetrating
+  shots. The defensive game (</span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>mngs to rdc pce 2</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver">) gives him the chance to return to the T and move at a
+  less intense pace. This may give him the chance to regain his composure. At
+  the same time, the opponent who is still trying to attack and raise the pace,
+  is working hard.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">His third and most critical
+  objective would be to utilise every loose shot by the opponent, to respond
+  with an attacking powerful shot to the back-court.* This could well provoke
+  other loose shots by the opponent. At this stage, the player is chipping away
+  at the wall.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="275" valign="top" style="width:206.4pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><!--[if gte vml 1]><v:shapetype id="_x0000_t75"
+   coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe"
+   filled="f" stroked="f">
+   <v:stroke joinstyle="miter"/>
+   <v:formulas>
+    <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+    <v:f eqn="sum @0 1 0"/>
+    <v:f eqn="sum 0 0 @1"/>
+    <v:f eqn="prod @2 1 2"/>
+    <v:f eqn="prod @3 21600 pixelWidth"/>
+    <v:f eqn="prod @3 21600 pixelHeight"/>
+    <v:f eqn="sum @0 0 1"/>
+    <v:f eqn="prod @6 1 2"/>
+    <v:f eqn="prod @7 21600 pixelWidth"/>
+    <v:f eqn="sum @8 21600 0"/>
+    <v:f eqn="prod @7 21600 pixelHeight"/>
+    <v:f eqn="sum @10 21600 0"/>
+   </v:formulas>
+   <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+   <o:lock v:ext="edit" aspectratio="t"/>
+  </v:shapetype><v:shape id="_x0000_i1025" type="#_x0000_t75" style='width:206.25pt;
+   height:154.5pt' fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9f_files/image001.jpg"
+    o:title="tctcs us oprt to rgn T ht lng 1"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="275" height="206" src="SQUASH IN THE VEINS 9f_files/image002.jpg" v:shapes="_x0000_i1025"><![endif]></p>
+  </td>
+  <td width="13" valign="top" style="width:9.6pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+  <td width="10" valign="top" style="width:7.2pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+  <td width="278" valign="top" style="width:208.8pt;
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><!--[if gte vml 1]><v:shape id="_x0000_i1026" type="#_x0000_t75"
+   style='width:205.5pt;height:154.5pt' fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9f_files/image003.jpg"
+    o:title="tctcs wlls crmbl tks ovr 2"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="274" height="206" src="SQUASH IN THE VEINS 9f_files/image004.jpg" v:shapes="_x0000_i1026"><![endif]></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:teal">In the two positions
+  demonstrated above, the player in the dark shirt has a perfect opportunity to
+  play a short shot and stretch the opponent to the front. However, as he has
+  not been predominantly in front, he should use such situations to hit
+  aggressive deep shots to confirm his position on the T. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">*One of the most common
+  errors made by a player in great difficulty, is to attempt the short winning
+  shot as soon as he gets half a chance. The dominating opponent will
+  undoubtedly be quick and respond well, as he has not yet been put under
+  pressure at the backcourt. Also, the short shot
+  may well go down into the tin, and the player will have lost the opportunity
+  to capitalise on the situation. Even if it turns out to be a winner once in a
+  while, the player has really not achieved much, because the next rally, he
+  will find himself again under the same pressure.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">With persistence and
+  determination, our player is more often on the T. Then, he gets the chance to
+  really stretch the opponent, and on the successive shot, manages to
+  out-position him. He gets him running and concludes the rally with a
+  winner.<span style="mso-spacerun: yes">  </span></span><b style="mso-bidi-font-weight:
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcs th wlls crmbl tks ovr</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><span style="mso-spacerun: yes">  </span>The opponent is a little less confident
+  and less brilliant now. In the next rally, the opponent is no longer super
+  quick on the attack, and our player gets a chance to fight for the T. They
+  both get their fare share. Our player gains more confidence and is ready to
+  volley more to control the centre, and succeeds. The first wall crumbles. One
+  of the opponents formidable lines of defence has been broken.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">If the player continues to be
+  successful in staying in the middle </span><b style="mso-bidi-font-weight:
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcs mngs to rse pce</em></span></span><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"> </span></i></b><span style="color:silver">and comes up
+  with excellent winners, the situation could well turn to his favour.<span style="mso-spacerun: yes">  </span>Having demonstrated that he can produce
+  threatening shots to the back, and then at the right moment to the front, he
+  has effectively loaded some weight onto his opponents shoulders. It is this
+  extra weight, which makes all the difference. It is also important to note
+  that as his shots to the front start to create problems for the opponent, the
+  later will start moving a fraction of a second later to pick up the straight
+  drives and cross-court.<span style="mso-spacerun: yes">  </span>The second
+  wall crumbles. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Now step into the shoes of
+  the player who is following that famous coachs advise in the previous
+  section entitled Practical talk. This time, events will not flow perfectly
+  as desired. The opponent has other plans.<span style="mso-spacerun: yes"> 
+  </span>Will the player be able to invert the
+  situation and make those walls crumble, or will our player who knows this
+  section on tactics like the back of his hand, find the answers to fend off
+  his rival? Try out this game for yourself. Imagine all the possible actions
+  the opponent could take to impede our player, and all the solutions,
+  extracted from the concepts explained above, that our player could adopt to
+  continue successfully with his plans.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><b style="mso-bidi-font-weight:normal"><span style="color:silver"><o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><b style="mso-bidi-font-weight:normal"><span style="color:silver"><o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><b style="mso-bidi-font-weight:normal"><span style="color:silver"><o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><b style="mso-bidi-font-weight:normal"><span style="color:silver"><o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <h3 class="ch-heading"><b style="mso-bidi-font-weight:normal"><span style="font-size:18.0pt;mso-bidi-font-size:10.0pt;color:red"><a name="How to Learn Through">How to Learn
+  Through</a> Watching<o:p></o:p></span></b></h3>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><b style="mso-bidi-font-weight:normal"><span style="color:silver"><o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Watching to learn, and
+  learning to watch, are two subjects that are interlinked and interesting to
+  explore. I remember as a young boy, the enthusiasm with which I would go on
+  court just after watching top players in action. I tried to learn and copy
+  their shots and every move on court. Observing expert players is always
+  stimulating. Such an experience usually makes us think of our own game and
+  what we could do to change and improve it.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Watching our opponents in
+  action against other players is another experience that should not be
+  neglected. Observing calmly from outside the court has great advantages. Our
+  mind can be more focused on what the others are doing. This is not usually
+  possible when we are on court and participating in the action. Besides, an
+  external view of the whole court from a good angle can reveal certain
+  aspects, which would not be seen from within the court itself. This is not to
+  say that carefully noticing an opponent's actions from within the court is of
+  little significance. That too, is vital, for the development of sound
+  tactical play. The main difference is that when watching an opponent playing others,
+  we have more time to analyse the various situations and come up with a
+  strategy that would work well.<span style="mso-spacerun: yes">  </span><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">More shall be said in a
+  moment about understanding an opponent's game better. For now, let us refer
+  our attention to the top professionals and see how we could learn from them.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="font-size:16.0pt;mso-bidi-font-size:10.0pt;
+  color:red"><a name="Learning through watching top">Learning through watching top</a> players<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Looking at these athletes
+  playing could be an infinite learning experience. The different playing
+  styles, physical and psychological characteristics, all add up to a mix of
+  ingredients, which in time, could demonstrate all there is to be learnt.
+  Their matches constitute the ultimate technical and tactical laboratory. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">There is no doubt that
+  watching to learn is therefore necessary. The important question is, how do
+  we learn to watch? In other words, seeing these players' brilliant
+  performances and being drawn into their spectacular play and competitiveness
+  is not the answer. What should we look out for? How can we concentrate on the
+  finer details? What are they really trying to do in order to win? These are
+  the questions that need to be answered. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">This is not always easy. Let
+  me try to explain. When we go to a big tournament to enjoy watching such
+  exciting players, we experience so much enjoyment as they compete, that we
+  are drawn into watching the ball. Our main interest becomes how accurately
+  the ball is sent here or there, and whether the players will reach it or not.
+  We may also become emotionally attached as we sense the pleasure of viewing
+  extraordinary talent, or if we prefer to see a particular player win.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Analysing a player's game or
+  a match becomes very difficult. In order to learn the most, we should be able
+  to isolate the various components that make up the player or match, and at
+  the same time see the whole picture. Only the lucky ones who get the chance
+  to frequently see these exceptional athletes can afford such detached
+  observation. Besides, if we do watch squash analytically and come up with
+  some hypothesis, it only becomes interesting as we watch more matches to test
+  our ideas and have confirmation.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">The moral of the story is, we
+  either have to watch a huge number of matches or see as many videos as
+  possible (preferably of complete matches) over and over again. Each time we
+  look at one of these tapes, we should try to focus on particular details or
+  aspects. We should come up with a conclusion/s, then watch the same match
+  again to see if our ideas hold. Comparisons could also be drawn between
+  players and strategies in other matches.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">So, which details should we
+  look out for? Well, having read most of this book, you should not be short of
+  ideas. From a technical point of view, try to observe how the players swing
+  their racket and the slight differences in style, timing, and impact. Certain
+  players use the wrist more, while others use a longer swing and
+  follow-through. Try to see if one style produces more accurate shots than
+  another. Professional players have their speciality shots or favourite shots
+  too. Try to identify who has the best drop-shot or counter drop, boast, or
+  lob, just to name a few. Having done that, you may try to identify why that
+  is so. Which technical aspect favours a particular player to have more
+  accuracy when producing these shots? It would also be interesting to see
+  which player is most deceptive, and try to understand why. Compare his/her
+  methods to those described earlier.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Their movement and footwork
+  should be observed in every possible situation. Identify the fastest and most
+  efficient of players. Is his/her speed due to purely superior physique, or do
+  they move perfectly and see the ball very early as explained in the specified
+  section in this book? Note each player's physical characteristics and see how
+  they make the best use of them. Some players are muscular and powerful, while
+  others are light and agile. Some are tall, while others are short. How do
+  their technical abilities and physical structure influence or shape the
+  tactical choices they make? <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">This takes us to the real
+  battle on court. Which player can tactically prevail? Even though these
+  players are the best, they all have their relative strengths and weaknesses.
+  How do they make the most out of their strong points, and how does the
+  opponent react? Does he/she find a solution to defend or counterattack? At
+  the same time, try to determine which are the relative weaknesses of each
+  player and see if the opponent will take advantage and confirm your
+  impression.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">The personality and
+  psychology of these players should also be examined. It is always interesting
+  to see how the calm and confident are able to remain concentrated and win,
+  while the less stable are most likely to lose. The real pros know how to
+  handle every situation. They hardly lose control when interacting with either
+  the opponent or referee. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">There is much more to be
+  found about game psychology in the section below. (</span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a href="SQUASH IN THE VEINS 10a.html"><span style="color:aqua;text-decoration:none;text-underline:none">clic<span style="mso-bookmark:_Hlt527279799">k</span> <span style="mso-bookmark:_Hlt527886597">h</span>er<span style="mso-bookmark:_Hlt524498966">e</span><span style="mso-bookmark:_Hlt524697810">
+  </span>if you wish to go there now</span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver">)<span style="mso-spacerun: yes">  </span>Before that, let us first have a look at
+  our opponents.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="font-size:16.0pt;mso-bidi-font-size:10.0pt;
+  color:red"><a name="Learning through watching your">Learning through watching your</a> opponents</span><span style="color:red"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Watching an opponent while we
+  are playing is rather obvious, though important. As mentioned above, the
+  point here is to emphasise the importance of watching our opponents as they
+  play against others. In doing so, we have more time to reflect on what we
+  see, and can create a comprehensive idea of what he/she is capable of. We
+  should basically look for their strengths and weaknesses, in all the various
+  compartments. Having constructed a good picture, it is then possible to think
+  of a game plan that would provide the right defensive action against each
+  opponent's strengths and a clear idea of how to attack their weaknesses.
+  (click here to see the section </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a href="#knowing your opponent"><span style="color:aqua;text-decoration:none;
+  text-underline:none">&quot;Knowing you<span style="mso-bookmark:_Hlt524496392">r</span>
+  <span style="mso-bookmark:_Hlt524496307">o</span>ppo<span style="mso-bookmark:
+  _Hlt527279817">n</span><span style="mso-bookmark:_Hlt527886684">e</span>nt&quot;</span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver">)<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Another advantage to watching
+  our opponents against others, is that of seeing how different playing styles
+  interact, and gaining fresh ideas. Consider this common phenomena. You
+  usually win against player A, and mostly lose against player B, but player A
+  almost always beats player B. What could be the reason?<span style="mso-spacerun: yes">  </span><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">The answer is simply that the
+  type of game that player A adopts creates the most problems for player B. To
+  be more exact, we should examine what is meant by &quot;type of game&quot;.
+  Here, it implies that the shots used by player A, as a response to particular
+  shots produced by player B, are very effective. So, as you observe the two
+  playing against each other, try to individuate these shots and compare them
+  to how you would have responded. This exercise will help you know your game
+  better and acquire new ideas and/or skills.<span style="mso-spacerun: yes">  
+  </span><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">Player A may also have
+  particular movement qualities that make all the difference. He may be
+  generally quicker than you or faster in certain key situations. He may also
+  last a little longer and is capable of sustaining each rally for more shots.
+  Again examining the physical aspect could provide you with clear indications
+  of where improvements could be made to your game, and how you should train. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="576" colspan="4" valign="top" style="width:432.0pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText"><span style="color:silver">The cause of this strange
+  situation may also be psychological. Suffering more against one player
+  compared to another is common. The mind is our control centre. If things up
+  there do not run smoothly, all our actions are disturbed. The next section
+  talks about game psychology.<o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+<p class="MsoNormal" style="text-align:justify"><span style="mso-ansi-language:
+EN-GB"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class="MsoNormal" style="text-align:justify"><span style="mso-ansi-language:
+EN-GB"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class="MsoNormal" style="text-align:justify"><b style="mso-bidi-font-weight:
+normal"><span style="mso-ansi-language:EN-GB"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></b></p>
+
+<p class="MsoNormal" style="text-align:justify"><b style="mso-bidi-font-weight:
+normal"><span style="color:yellow;mso-ansi-language:EN-GB"><span style="mso-spacerun: yes">    </span><o:p></o:p></span></b></p>
+
+<p class="MsoNormal" style="text-align:justify"><b style="mso-bidi-font-weight:
+normal"><span style="color:yellow;mso-ansi-language:EN-GB"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></b></p>
+
+<p class="MsoNormal" style="text-align:justify"><b style="mso-bidi-font-weight:
+normal"><span style="color:yellow;mso-ansi-language:EN-GB"><span style="mso-spacerun: yes">    </span><a href="XINDEX%20X-2.html#tactics"><span style="color:yellow;text-decoration:none;text-underline:none">RETU<span style="mso-bookmark:_Hlt525558130">R</span>N TO I<span style="mso-bookmark:
+_Hlt525558534">N</span>DEX</span></a><![if !supportNestedAnchors]><![endif]></span></b><span style="color:yellow;mso-ansi-language:EN-GB"><span style="mso-spacerun:
+yes">                              </span><b style="mso-bidi-font-weight:normal"><a href="SQUASH IN THE VEINS 10a.html"><span style="color:yellow;
+text-decoration:none;text-underline:none">GO <span style="mso-bookmark:_Hlt525558153">T</span>O<span style="mso-bookmark:_Hlt525558172"> </span>NEX<span style="mso-bookmark:_Hlt525558562">T</span>
+<span style="mso-bookmark:_Hlt525558600">S</span><span style="mso-bookmark:
+_Hlt527279837"><span style="mso-bookmark:_Hlt527280217"></span>E</span>C<span style="mso-bookmark:_Hlt527886861">T</span>ION</span></a><![if !supportNestedAnchors]><![endif]></b></span><span style="mso-ansi-language:
+EN-GB"><o:p></o:p></span></p>
+
+<p class="MsoNormal"><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;
+mso-ansi-language:EN-GB"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+</div>
+  </div>
+  <div class="chapter-nav-bar" style="margin-top:48px; margin-bottom:0; border-top:1px solid var(--border); border-bottom:none; padding-top:16px;">
+    <a href="SQUASH IN THE VEINS 9c.html">← Not seeing is believing</a>
+    <span class="center"><a href="index.html">↑ Index</a></span>
+    <span style="opacity:0.3">Next →</span>
+  </div>
+</div>
+</div>
+<script>
+// ── THEME ──
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') document.documentElement.classList.add('light');
+})();
+
+function toggleTheme() {
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  updateThemeButtons();
+}
+
+function updateThemeButtons() {
+  const isLight = document.documentElement.classList.contains('light');
+  document.querySelectorAll('.theme-btn-label').forEach(el => {
+    el.textContent = isLight ? 'Dark' : 'Light';
+  });
+  document.querySelectorAll('.theme-btn-icon').forEach(el => {
+    el.textContent = isLight ? '🌙' : '☀️';
+  });
+}
+
+document.querySelectorAll('#theme-toggle, #nav-theme-toggle').forEach(btn => {
+  btn.addEventListener('click', toggleTheme);
+});
+
+updateThemeButtons();
+
+// ── MOBILE NAV DRAWER ──
+const nav = document.getElementById('nav');
+const overlay = document.getElementById('nav-overlay');
+const menuBtn = document.getElementById('topbar-menu-btn');
+
+function openDrawer() {
+  nav.classList.add('open');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  nav.classList.remove('open');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+if (menuBtn) menuBtn.addEventListener('click', openDrawer);
+if (overlay) overlay.addEventListener('click', closeDrawer);
+
+// Close drawer when a chapter link is tapped
+document.querySelectorAll('.nav-chapter.available').forEach(a => {
+  a.addEventListener('click', closeDrawer);
+});
+
+// ── COLLAPSIBLE NAV PARTS ──
+document.querySelectorAll('.nav-part-title').forEach(el => {
+  el.addEventListener('click', () => {
+    el.closest('.nav-part').classList.toggle('collapsed');
+  });
+});
+
+// ── NAV SEARCH ──
+const searchInput = document.getElementById('nav-search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.toLowerCase();
+    document.querySelectorAll('.nav-chapter').forEach(ch => {
+      const label = ch.querySelector('.ch-label')?.textContent.toLowerCase() || '';
+      ch.style.display = (!q || label.includes(q)) ? '' : 'none';
+    });
+    document.querySelectorAll('.nav-part').forEach(part => {
+      const visible = [...part.querySelectorAll('.nav-chapter')]
+        .some(ch => ch.style.display !== 'none');
+      part.style.display = visible ? '' : 'none';
+      if (q) part.classList.remove('collapsed');
+    });
+  });
+}
+</script>
+</body>
+</html>

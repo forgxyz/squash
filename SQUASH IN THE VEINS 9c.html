@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not seeing is believing — Squash in the Veins</title>
+<style>
+:root {
+  --bg: #1a1a1a;
+  --surface: #242424;
+  --surface2: #2e2e2e;
+  --border: #3a3a3a;
+  --text: #e8e6e0;
+  --text-muted: #888;
+  --accent: #c8a96e;
+  --accent2: #e07050;
+  --missing: #555;
+  --nav-width: 300px;
+  --content-max: 820px;
+  --topbar-h: 52px;
+}
+
+:root.light {
+  --bg: #f5f2ed;
+  --surface: #ffffff;
+  --surface2: #ede9e3;
+  --border: #d5cfc6;
+  --text: #2a2520;
+  --text-muted: #7a7068;
+  --accent: #8a6a2a;
+  --accent2: #b84030;
+  --missing: #bbb;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+#nav {
+  width: var(--nav-width);
+  min-width: var(--nav-width);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+}
+
+#nav-header {
+  padding: 20px 16px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+#nav-header a {
+  text-decoration: none;
+  color: inherit;
+}
+
+#nav-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+#nav-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+#nav-search {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+#nav-search input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 12px;
+  padding: 6px 10px;
+  outline: none;
+}
+
+#nav-search input:focus {
+  border-color: var(--accent);
+}
+
+#nav-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+
+.nav-part {
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-part-title {
+  padding: 10px 14px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.nav-part-title:hover { color: var(--text); }
+.nav-part-title .arrow { font-size: 9px; transition: transform 0.2s; }
+.nav-part.collapsed .arrow { transform: rotate(-90deg); }
+.nav-part.collapsed .nav-chapters { display: none; }
+
+.nav-chapter {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 14px 5px 20px;
+  text-decoration: none;
+  line-height: 1.35;
+  border-radius: 0;
+  transition: background 0.12s;
+}
+
+.nav-chapter:hover { background: var(--surface2); }
+
+.nav-chapter.active {
+  background: var(--surface2);
+  border-left: 2px solid var(--accent);
+  padding-left: 18px;
+}
+
+.nav-chapter.available { color: var(--text); }
+.nav-chapter.missing   { color: var(--missing); cursor: default; pointer-events: none; }
+
+.nav-chapter .ch-num {
+  font-size: 10px;
+  color: var(--text-muted);
+  min-width: 22px;
+  flex-shrink: 0;
+}
+
+.nav-chapter.missing .ch-num { opacity: 0.5; }
+
+.nav-chapter .ch-label { flex: 1; }
+
+.nav-chapter .ch-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+.nav-chapter.available .ch-dot { background: var(--accent); }
+.nav-chapter.missing   .ch-dot { background: var(--border); }
+
+/* ── MAIN CONTENT ── */
+#content {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* index page */
+.index-hero {
+  width: 100%;
+  max-width: var(--content-max);
+  padding: 60px 40px 40px;
+}
+
+.index-hero h1 {
+  font-size: 36px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.index-hero .byline {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+
+.coverage-bar {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+}
+
+.coverage-bar .bar-outer {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.coverage-bar .bar-inner {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.coverage-bar .pct { color: var(--accent); font-weight: 700; }
+.coverage-bar .label { color: var(--text-muted); }
+
+.index-part {
+  margin-bottom: 36px;
+  max-width: var(--content-max);
+  width: 100%;
+  padding: 0 40px;
+}
+
+.index-part h2 {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.index-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.index-chapter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.12s;
+}
+
+.index-chapter.available {
+  color: var(--text);
+}
+
+.index-chapter.available:hover { background: var(--surface2); }
+
+.index-chapter.missing {
+  color: var(--missing);
+  cursor: default;
+  pointer-events: none;
+}
+
+.index-chapter .ch-badge {
+  font-size: 10px;
+  font-weight: 700;
+  width: 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.index-chapter.available .ch-badge { color: var(--accent); }
+.index-chapter.missing   .ch-badge { color: var(--missing); }
+
+.index-chapter .ch-title { flex: 1; }
+
+.index-chapter .ch-status {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.index-chapter.available .ch-status {
+  background: rgba(200, 169, 110, 0.15);
+  color: var(--accent);
+}
+
+.index-chapter.missing .ch-status {
+  background: var(--surface2);
+  color: var(--missing);
+}
+
+.index-chapter .ch-subs {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── CHAPTER CONTENT ── */
+.chapter-wrap {
+  width: 100%;
+  max-width: var(--content-max);
+  padding: 48px 48px 80px;
+}
+
+.chapter-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  gap: 12px;
+}
+
+.chapter-nav-bar a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.12s, color 0.12s;
+}
+
+.chapter-nav-bar a:hover { background: var(--surface2); color: var(--text); }
+.chapter-nav-bar .center { color: var(--text-muted); }
+
+/* Reset old Word HTML styles inside chapter body */
+.chapter-body * {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  line-height: 1.75 !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  max-width: 100% !important;
+}
+
+.chapter-body p, .chapter-body td, .chapter-body li, .chapter-body span {
+  font-size: 15px !important;
+}
+
+/* Promoted headings — these were MsoHeading9/8/7 or large bold red text */
+.chapter-body h2.ch-heading {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: var(--accent2) !important;
+  margin: 32px 0 12px !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.02em;
+  border: none !important;
+}
+
+.chapter-body h3.ch-heading {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--accent) !important;
+  margin: 24px 0 8px !important;
+  line-height: 1.35 !important;
+  border: none !important;
+}
+
+/* Any remaining un-promoted MSO heading classes */
+.chapter-body .MsoHeading7,
+.chapter-body .MsoHeading8,
+.chapter-body .MsoHeading9 {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--accent) !important;
+}
+
+/* Strip color from inline spans inside headings — heading color takes over */
+.chapter-body h2.ch-heading *,
+.chapter-body h3.ch-heading * {
+  color: inherit !important;
+  font-size: inherit !important;
+}
+
+/* Preserve red accent color on inline body text (section labels etc.) */
+.chapter-body [style*="color:red"],
+.chapter-body [style*="color: red"] {
+  color: var(--accent2) !important;
+}
+
+.chapter-body img {
+  max-width: 100%;
+  height: auto !important;
+  display: block;
+  margin: 20px auto;
+  border-radius: 4px;
+}
+
+.chapter-body table {
+  border-collapse: collapse;
+  width: 100% !important;
+  border: none !important;
+}
+
+.chapter-body td, .chapter-body th {
+  vertical-align: top;
+  padding: 4px 8px;
+  border: none !important;
+}
+
+.chapter-body p {
+  margin-bottom: 0.85em;
+  text-align: justify;
+}
+
+/* Named anchors (jump targets) — not links, no underline */
+.chapter-body a[name]:not([href]) {
+  color: inherit !important;
+  text-decoration: none !important;
+  pointer-events: none;
+}
+
+/* Real navigation links */
+.chapter-body a[href] {
+  color: var(--accent) !important;
+  text-decoration: underline;
+}
+
+/* video placeholder */
+.video-placeholder {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 20px 0;
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.video-placeholder .icon { font-size: 24px; }
+
+/* legend on index */
+.legend {
+  display: flex;
+  gap: 20px;
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  max-width: var(--content-max);
+  width: 100%;
+  padding: 0 40px;
+  align-items: center;
+}
+
+.legend .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.legend .dot.av { background: var(--accent); }
+.legend .dot.mi { background: var(--border); }
+
+/* ── TOP BAR (mobile + desktop) ── */
+#topbar {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  z-index: 200;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#topbar-menu-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#topbar-menu-btn:active { background: var(--surface2); }
+
+#topbar-title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none;
+}
+
+#theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.12s, color 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#theme-toggle:active { background: var(--surface2); }
+
+/* Desktop: show toggle inside the nav header instead */
+#nav-theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.12s, color 0.12s;
+  margin-top: 10px;
+}
+
+#nav-theme-toggle:hover { background: var(--surface2); color: var(--text); }
+
+/* Mobile nav drawer */
+#nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 299;
+}
+
+#nav-overlay.open { display: block; }
+
+#nav.drawer {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 300;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+  width: min(300px, 85vw);
+  box-shadow: 4px 0 24px rgba(0,0,0,0.4);
+}
+
+#nav.drawer.open {
+  transform: translateX(0);
+}
+
+@media (max-width: 860px) {
+  #topbar { display: flex; }
+
+  body { padding-top: var(--topbar-h); }
+
+  /* nav becomes a drawer on mobile */
+  #nav {
+    height: 100%;
+    position: fixed;
+  }
+
+  /* desktop theme toggle hidden on mobile (use topbar one) */
+  #nav-theme-toggle { display: none; }
+
+  .chapter-wrap { padding: 24px 18px 80px; }
+  .index-hero   { padding: 28px 18px 24px; }
+  .index-part   { padding: 0 18px; }
+  .legend       { padding: 0 18px; }
+
+  .index-hero h1 { font-size: 26px; }
+
+  .coverage-bar { flex-wrap: wrap; gap: 8px; }
+  .coverage-bar .bar-outer { min-width: 100%; order: 3; }
+
+  .chapter-nav-bar { font-size: 13px; }
+  .chapter-nav-bar a { padding: 8px 6px; }
+
+  .chapter-nav-bar a { padding: 8px 4px; font-size: 12px; }
+}
+
+@media (min-width: 861px) {
+  /* desktop: topbar hidden, toggle lives in sidebar */
+  #topbar { display: none; }
+  #theme-toggle { display: none; }
+  #nav.drawer { transform: none; position: sticky; }
+  #nav-overlay { display: none !important; }
+}
+</style>
+
+</head>
+<body>
+<!-- Mobile top bar -->
+<div id="topbar">
+  <button id="topbar-menu-btn" aria-label="Open menu">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/>
+    </svg>
+  </button>
+  <a id="topbar-title" href="index.html">Squash in the Veins</a>
+  <button id="theme-toggle" aria-label="Toggle theme">
+    <span class="theme-btn-icon">☀️</span>
+    <span class="theme-btn-label">Light</span>
+  </button>
+</div>
+<!-- Mobile overlay -->
+<div id="nav-overlay"></div>
+<nav id="nav" class="drawer">
+
+      <div id="nav-header">
+        <a href="index.html">
+          <div id="nav-title">Squash in the Veins</div>
+          <div id="nav-subtitle">Egyptian Squash Federation — c. 2001</div>
+        </a>
+        <button id="nav-theme-toggle" aria-label="Toggle theme">
+          <span class="theme-btn-icon">☀️</span>
+          <span class="theme-btn-label">Light</span>
+        </button>
+      </div>
+      <div id="nav-search">
+        <input id="nav-search-input" type="text" placeholder="Filter chapters…" autocomplete="off">
+      </div>
+      <div id="nav-body">
+    
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 1 — THE RACKET & TECHNIQUE <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 1a.html"><span class="ch-num">1A</span><span class="ch-label">PROLOGUE</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1B</span><span class="ch-label">GET TO GRIPS</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 1c.html"><span class="ch-num">1C</span><span class="ch-label">TECHNIQUE- That's Magic</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1D</span><span class="ch-label">Errors often committed by players, and their corresponding solutions</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1E</span><span class="ch-label">THE BACKHAND</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1F</span><span class="ch-label">Errors often committed by players, and their corresponding solutions</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 1h.html"><span class="ch-num">1H</span><span class="ch-label">TOP SECRET</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 1j.html"><span class="ch-num">1J</span><span class="ch-label">IS IT RIGHT TO ALWAYS USE THE CORRECT FOOT?</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1K</span><span class="ch-label">Why do top players often use the &quot;incorrect&quot; foot?</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1M</span><span class="ch-label">Avoiding the disadvantages of such positions</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 2 — CALLING THE SHOTS <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">2A</span><span class="ch-label">CALLING THE SHOTS</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 2b.html"><span class="ch-num">2B</span><span class="ch-label">THE CROSS-COURT</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">2C</span><span class="ch-label">THE DROP SHOT</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">2D</span><span class="ch-label">Forehand Drop from the T</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">2E</span><span class="ch-label">The Drop-Shot from the front court ( the counter drop )</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">2F</span><span class="ch-label">The Drop-Shot off the back wall</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 3 — ADVANCED SHOTS <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">3A</span><span class="ch-label">The Cross-Court Drop</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3B</span><span class="ch-label">THE SIDE-WALL BOAST</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3C</span><span class="ch-label">The Backhand Boast</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3D</span><span class="ch-label">The Boast played at the front court</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3E</span><span class="ch-label">THE LOB</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3F</span><span class="ch-label">The Forehand Lob From the back Court</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3G</span><span class="ch-label">THE MID-WALL DROP</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3H</span><span class="ch-label">THE KILL-SHOT</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 4 — THE VOLLEY & BACK CORNERS <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 4a.html"><span class="ch-num">4A</span><span class="ch-label">THE VOLLEY</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4B</span><span class="ch-label">The Cross-Court played on the volley</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4C</span><span class="ch-label">The Volley Drop</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4D</span><span class="ch-label">The Cross-Court Volley Drop</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4E</span><span class="ch-label">The Volley Boast</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4F</span><span class="ch-label">The Lob played on the volley</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4G</span><span class="ch-label">THE BACK CORNERS</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4J</span><span class="ch-label">Getting beginners started- forehand side</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4H</span><span class="ch-label">THE SERVICE</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4K</span><span class="ch-label">Practising the Return of Serve</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 5 — MOVEMENT <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">5A</span><span class="ch-label">PREPARE TO MOVE</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5B</span><span class="ch-label">A more difficult example- for advanced players</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5C</span><span class="ch-label">Movement to the back and returning to the middle- for beginners</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5D</span><span class="ch-label">Back court movement- for advanced players</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5E</span><span class="ch-label">Retrieving the power drive</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5F</span><span class="ch-label">Responding to a cross-court</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 5g.html"><span class="ch-num">5G</span><span class="ch-label">DYNAMIC EQUILIBRIUM</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 6 — PHYSICAL CONDITIONING <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">6A</span><span class="ch-label">PHYSICAL CONDITIONING</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6B</span><span class="ch-label">On court power training</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6C</span><span class="ch-label">Exercises for the various muscles and muscle groups of the upper body</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6D</span><span class="ch-label">The deltoids</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6E</span><span class="ch-label">The dorsal muscles</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6F</span><span class="ch-label">The lumbar muscles</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6G</span><span class="ch-label">The shape of an upper body session</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6H</span><span class="ch-label">LARGE MUSCLE GROUP TOTAL-BODY-SET-TRAINING</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 7 — TACTICS <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">7A</span><span class="ch-label">PLYOMETRIC TRAINING</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7B</span><span class="ch-label">QUICK FEET - TRAINING FOR RAPID FOOT MOVEMENT</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7C</span><span class="ch-label">SETTING UP A TRAINING PROGRAM</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7D</span><span class="ch-label">ADVISE ON TRAINING AND PRACTISE FOR CLUB PLAYERS-</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7E</span><span class="ch-label">STRETCHING TO STRETCH YOUR OPPONENT</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7F</span><span class="ch-label">MOBILITY</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 8 — PSYCHOLOGY & TRAINING <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 8a.html"><span class="ch-num">8A</span><span class="ch-label">DECEPTION</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8B</span><span class="ch-label">Using The Body</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8C</span><span class="ch-label">Deceptive Variations Per Type of Shot</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8D</span><span class="ch-label">The Drop as the Primary Shot</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8E</span><span class="ch-label">From the front court</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8G</span><span class="ch-label">On the volley</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8H</span><span class="ch-label">The Boast as the Primary Shot</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part">
+<div class="nav-part-title">PART 9 — THE COMPLETE PLAYER <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 9a.html"><span class="ch-num">9A</span><span class="ch-label">Introduction</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 9b.html"><span class="ch-num">9B</span><span class="ch-label">Pressure your opponent and recognise difficulty cues</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available active" href="SQUASH IN THE VEINS 9c.html"><span class="ch-num">9C</span><span class="ch-label">Not seeing is believing</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">9D</span><span class="ch-label">Crossing paths</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">9E</span><span class="ch-label">Tracing players movement for better tactical play</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 9f.html"><span class="ch-num">9F</span><span class="ch-label">Never change a winning game?</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 10 — APPENDIX <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">10A</span><span class="ch-label">GAME PSYCHOLOGY- Its all in the head</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">10B</span><span class="ch-label">MAKING THE MOST OUT OF YOUR PRACTISE GAMES</span><span class="ch-dot"></span></a>
+</div></div>
+</div></nav>
+<div id="content">
+
+<div class="chapter-wrap">
+  
+<div class="chapter-nav-bar">
+  <a href="SQUASH IN THE VEINS 9b.html">← Pressure your opponent and recognise difficulty cues</a>
+  <span class="center"><a href="index.html">↑ Index</a></span>
+  <a href="SQUASH IN THE VEINS 9f.html">→ Never change a winning game?</a>
+</div>
+  <div class="chapter-body">
+    <div class="Section1">
+
+<table border="0" cellspacing="0" cellpadding="0" style="border-collapse: collapse;  mso-padding-alt: 0cm 3.1pt 0cm 3.1pt; border-style: none; border-width: medium; margin-left: 9.35pt" width="561">
+ <tr>
+  <td width="632" colspan="5" valign="top" style=" padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText" style="mso-outline-level:1"><b><span style="font-size:
+  16.0pt;mso-bidi-font-size:10.0pt;color:red;mso-bidi-font-style:italic"><a name="Not seeing is">Not
+  seeing is</a> believing<o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><i style="mso-bidi-font-style:normal"><span style="color:silver"><o:p></o:p></span></i></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><i style="mso-bidi-font-style:normal"><span style="color:silver"><!--[if gte vml 1]><v:shapetype id="_x0000_t75"
+   coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe"
+   filled="f" stroked="f">
+   <v:stroke joinstyle="miter"/>
+   <v:formulas>
+    <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+    <v:f eqn="sum @0 1 0"/>
+    <v:f eqn="sum 0 0 @1"/>
+    <v:f eqn="prod @2 1 2"/>
+    <v:f eqn="prod @3 21600 pixelWidth"/>
+    <v:f eqn="prod @3 21600 pixelHeight"/>
+    <v:f eqn="sum @0 0 1"/>
+    <v:f eqn="prod @6 1 2"/>
+    <v:f eqn="prod @7 21600 pixelWidth"/>
+    <v:f eqn="sum @8 21600 0"/>
+    <v:f eqn="prod @7 21600 pixelHeight"/>
+    <v:f eqn="sum @10 21600 0"/>
+   </v:formulas>
+   <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+   <o:lock v:ext="edit" aspectratio="t"/>
+  </v:shapetype><v:shape id="_x0000_i1025" type="#_x0000_t75" style='width:206.25pt;
+   height:154.5pt' fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image001.jpg"
+    o:title="rcgns df cus"/>
+  </v:shape><![endif]--><![if !vml]><img width="275" height="206" src="SQUASH IN THE VEINS 9c_files/image002.jpg" v:shapes="_x0000_i1025"><![endif]><o:p></o:p></span></i></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><i style="mso-bidi-font-style:normal"><span style="color:silver"><o:p></o:p></span></i></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><i style="mso-bidi-font-style:normal"><span style="color:silver"><o:p></o:p></span></i></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">As mentioned above, squash is one of the very few sports where
+  the player does not see his opponent for most of the time. Even when the
+  opposition is in front, and standing near the T, the strikers
+  concentration is on the ball or may be turned towards the sidewall or back
+  corner. The other player on the T may be perfectly centred, a step forward,
+  behind, to the left, or right. A players choice of shot is greatly
+  determined by these factors.<i style="mso-bidi-font-style:normal"><o:p></o:p></i></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">When the player is in the
+  area indicated by the yellow circle and is in a defensive position, the
+  opponent is typically in one of the 3 positions shown near the centre of the
+  court. The green circle is ideal for the opponent but neutral. The red circle
+  is aggressive and favours volleying very early down the left wall, and easy
+  access to the front left corner. The blue circle favours volleying (but not
+  very early) down the left wall, and easy access to the back left corner.<span style="mso-spacerun: yes">   </span><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1026" type="#_x0000_t75" style='width:213pt;height:168pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image003.jpg"
+    o:title="oppnt pstn cls up"/>
+  </v:shape><![endif]--><![if !vml]><img width="284" height="224" src="SQUASH IN THE VEINS 9c_files/image004.jpg" v:shapes="_x0000_i1026"><![endif]><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText" style="mso-outline-level:1"><b><span style="color:red"><a name="So, how does a player">So,
+  how does a player</a> make the right choice? <o:p></o:p></span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Again, the time factor is
+  critical. Let us consider this case. A player executes a fairly accurate shot
+  but as he turns towards the ball, (little time elapsed) finds his opponent
+  almost ready. This clearly means that the opponent read the shot, or had a
+  predisposition to move for that shot. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText" style="mso-outline-level:1"><span style="color:teal">This
+  is better explained visually with the help of the two photos below.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1029" type="#_x0000_t75" style='width:206.25pt;height:154.5pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image005.jpg"
+    o:title="tctcs tm intrvls 1"/>
+  </v:shape><![endif]--><![if !vml]><img width="275" height="206" src="SQUASH IN THE VEINS 9c_files/image006.jpg" v:shapes="_x0000_i1029"><![endif]><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1030" type="#_x0000_t75" style='width:205.5pt;height:154.5pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image007.jpg"
+    o:title="tctcs tm intrvls 2"/>
+  </v:shape><![endif]--><![if !vml]><img width="274" height="206" src="SQUASH IN THE VEINS 9c_files/image008.jpg" v:shapes="_x0000_i1030"><![endif]><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">This can be seen in motion.
+  The opponent is standing fractionally to the left and leaning towards the
+  sidewall. He is getting himself ready to intercept the players shot down the
+  wall. The player hits the ball and as he finishes his follow-through and
+  takes the first step towards the T, sees the opponent almost ready to hit the
+  ball. He is therefore, caught out of position.<span style="mso-spacerun:
+  yes">   </span></span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>P2 tctcs bck crt trp 2</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Below, are a number of
+  solutions that could be adopted if the opponent persistently positions
+  himself closer to the backhand wall to take the ball early. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:red"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">The player in the back corner
+  may use a lot of wrist action to play a simple cross-court. It is important
+  to get enough width on this shot in case the opponent doesn't move off the T
+  early. A weak cross-court presented to the opponent would hardly solve
+  anything, but when played wide, finds the gap.<span style="mso-spacerun:
+  yes">   </span></span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>P2 tctcs bck crt trp sol crs crt</em></span></span><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"><span style="mso-spacerun: yes">   </span></span></i></b><span style="color:silver">A similar option would be the lob. This choice would be
+  most appropriate if the player also wishes to slow down the pace.<span style="mso-spacerun: yes">   </span></span><b style="mso-bidi-font-weight:
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>P2 tctcs bck crt trp sol lob 1</em></span></span><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"> <o:p></o:p></span></i></b></p>
+  <p class="MsoBodyText"><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:silver"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></i></b></p>
+  <p class="MsoBodyText"><span style="color:silver">In case the player doubts
+  getting enough angle onto the shot, a high defensive trajectory down the wall
+  would be ideal.<span style="mso-spacerun: yes">  </span></span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>P2 tctcs bck crt trp sol hg dfnsv 1</em></span></span><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"><span style="mso-spacerun: yes">  </span></span></i></b><span style="color:silver">Even though the opponent may step in and volley, he can
+  not do much with the ball from this position, plus, the player has all the
+  time to return to the T.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">In these last two examples,
+  the player can turn a defensive situation into an attacking one. Practising
+  the sidewall boast when stretched would allow him to catch the rival
+  wrong-footed.<o:p></o:p></span></p>
+  <p class="MsoBodyText"><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>P2 tctcs bck crt trp sol 1</em></span></span><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"> </span></i></b><span style="color:silver">The more the
+  player is stretched, the greater the chances of fooling the<span style="mso-spacerun: yes">   </span>adversary. Another shot which could be an
+  outright winner is the mid-wall shot just above the tin. </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>P2 tctcs bck crt trp sol md wll sht</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">As a result of such
+  successful counterattacks, the rival rethinks, and centres himself on the T.
+  At this point the players straight drives will once again penetrate to the
+  back.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><a name="front court and is completely"><![if !supportEmptyParas]>&nbsp;
+  front court and is completely</a><![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Our second point of
+  discussion regards a situation where, the player is at the <a name="frontcourt and is completely">frontcourt and is completely
+  </a>unsighted. The opponent
+  is hanging back and slightly to the right. As soon as the striker hits the
+  ball and turns his shoulders to follow the ball visually, he immediately sees
+  the opponent close to the ball. He therefore, realises that the adversary was
+  positioned relatively close to the back right corner. Had the retriever
+  started moving from a regular position on the T, the striker would have seen
+  him take the last two steps. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><u><span style="color:silver">Hence, it is the time
+  elapsed and the consequent position of the adversary which inform the striker</span></u><span style="color:silver">.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1031" type="#_x0000_t75" style='width:206.25pt;height:154.5pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image009.jpg"
+    o:title="frhnd  bk crt crct ft frnt vw"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="275" height="206" src="SQUASH IN THE VEINS 9c_files/image010.jpg" v:shapes="_x0000_i1031"><![endif]><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1032" type="#_x0000_t75" style='width:205.5pt;height:154.5pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image011.jpg"
+    o:title="frhnd bst bk crt crct ft frnt vw 3"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="274" height="206" src="SQUASH IN THE VEINS 9c_files/image012.jpg" v:shapes="_x0000_i1032"><![endif]><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:teal">If you see your opponent in
+  this position as you turn around after playing the cross-court, indications
+  are he started off from an advanced position on the T. <o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:teal"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:teal"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:teal">If however you see this image,
+  it is most probable that he was hanging back and a little to the right side,
+  expecting the shot.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">The video extracts
+  demonstrate how an opponent waiting for the cross-court causes a briefer time
+  interval between the two shots.<span style="mso-spacerun: yes">   </span></span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>P2 tctcs tm intrvls frnt crt and sol</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"> Realising that the opponent keeps hanging back to cover
+  the cross-court, the player executes a drop shot. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Another alternative would be
+  to drive down the wall on the following occasion, and then cross-court. If
+  the opponent is instantly onto both shots, that would imply that he was
+  hanging back but equidistant to both back corners. On the other hand, if he
+  is beaten by the straight drive, that would confirm his predisposition for
+  the cross-court.<span style="mso-spacerun: yes">    </span><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<a name="here, we have yet another situation">here,
+  we have yet another situation</a><![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Here, we have <a name="yet another situation">yet another
+  situation</a>. The player realises that the
+  time gap between his exit and the opponent brushing past him or bumping into
+  his body, is too brief. He senses that the opponent was positioned a step
+  ahead of the T, ready to move forward.<span style="mso-spacerun: yes">  
+  </span></span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:
+  normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>p dcptn usng wrst frnt frhnd cmprsn sht 2</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"> <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1033" type="#_x0000_t75" style='width:213.75pt;height:153pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image013.jpg"
+    o:title="tctcs tm intrvls frnt crt my use fr crsng pths 1cut"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="285" height="204" src="SQUASH IN THE VEINS 9c_files/image014.jpg" v:shapes="_x0000_i1033"><![endif]><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1034" type="#_x0000_t75" style='width:218.25pt;height:153pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image015.jpg"
+    o:title="tctcs tm intrvls frnt crt my use fr crsng pths 2cut"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="291" height="204" src="SQUASH IN THE VEINS 9c_files/image016.jpg" v:shapes="_x0000_i1034"><![endif]><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:teal">As soon as the player in the
+  dark shirt rises from his counter drop<o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:teal"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:teal"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:teal">.. he finds his opponent
+  already brushing past him and soon able to strike the ball.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">If the situation is repeated,
+  the player must take adequate measures against the opponents confirmed
+  tendency. He may draw in the opponent even more by delaying the shot,
+  simulating a drop, then lobbing high with the use of the wrist,<span style="mso-spacerun: yes">  </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="mso-spacerun: yes"> </span></i></b></span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcs tm intrvls frnt crt sm drp thn lobs</em></span></span><![if !supportNestedAnchors]><![endif]></span><span style="color:silver"><span style="mso-spacerun: yes">  </span></span></i></b><span style="color:silver"><span style="mso-spacerun: yes"> </span>or alternatively
+  use the cross-court.<span style="mso-spacerun: yes">   </span></span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcs tm intr frnt crt sm drp thn crs crts</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">The cross-court may also be
+  used in a different way. Often, during frontcourt exchanges, players do not
+  have sufficient time to return to the T. A player, who finds himself in the
+  front corner, with a tall player behind, may not feel comfortable to try the
+  lob. If his/her tall opponent manages to volley the lob, the player would be
+  on the run again. A tall opponent has lots of reach. When he is a step ahead
+  of the T, he could easily volley a drive or a cross-court. The best solution
+  would be a very wide cross-court. Watch how in this clip, the player in
+  front, with a flick of the wrist, sends the ball very wide onto the sidewall
+  and around his tall opponent who was eager to volley.<span style="mso-spacerun: yes">  </span></span><b style="mso-bidi-font-weight:
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>P tctcs nt seeng flcks wd crs crt</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"> <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Now we finally get to what
+  could be <a name="considered the most important of situat"> considered the most important of
+  situat</a>ions. When playing shots on
+  the volley. Most shots played on the volley are executed with the opponent
+  behind the striker. The latter must make the right choice, as there is no
+  point in making the extra effort to take the ball early when the resulting
+  shot is sent back to the opponent. Remember the concept regarding the time
+  interval between shots, which was explained above? (</span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a href="squash in the veins 9b-2.html#time interval between shots and choices"><span style="color:aqua;text-decoration:none;text-underline:none">Click here if you
+  wish to go ba<span style="mso-bookmark:_Hlt527865451">c</span>k</span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver">)<span style="mso-spacerun: yes">  </span>Simply, when the pace of the game is
+  raised, the player who produces the better shots will remain in control while
+  the other will feel rushed and under pressure.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">An analysis of a basic, but
+  very important situation will follow. The player has the chance to volley and
+  must decide between the shot down the wall and the cross-court. Remember that
+  from this position, he cannot see his opponent who is behind.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Example 1. The opponent is
+  stretched and plays a fairly slow shot down the wall.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">The most effective choice
+  would be a straight volley drive. This choice is based on the logic that the
+  slow return made by the retriever translates into more time elapsed between
+  his shot and the players volley. The greater time interval should be
+  sufficient for the retriever to reach the T.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1035" type="#_x0000_t75" style='width:3in;height:159.75pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image017.jpg"
+    o:title="tctcs tm intrvls str slw bll   vly drv 2.cutjpg"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="288" height="213" src="SQUASH IN THE VEINS 9c_files/image018.jpg" v:shapes="_x0000_i1035"><![endif]><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1036" type="#_x0000_t75" style='width:201.75pt;height:159.75pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image019.jpg"
+    o:title="tctcs tm intrvls str slw bll   vly drv 3cut"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="269" height="213" src="SQUASH IN THE VEINS 9c_files/image020.jpg" v:shapes="_x0000_i1036"><![endif]><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">By taking advantage of the
+  gap down the wall, the opponent is made to stop and start again all the way
+  to the back. (Note that some players are very slow to get up when stretched.
+  If your opponent belongs to this category, the volley cross-court should be a
+  better choice. If you do not know your opponent beforehand, observe his
+  movement carefully) </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcs tm intr opnt strch hts slw bll plyr vly drvs</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Example 2. <a name="The opponent is stretched moderately, b">The opponent is stretched
+  moderately, b</a>ut still
+  manages to hit a hard drive down the wall. The hard drive is not tight, but
+  rather, within the players reach.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">In this case, The most
+  effective choice would be a cross-court volley. This choice is based on the
+  logic that the fast return made by the retriever translates into less time
+  elapsed between his shot and the players volley. The reduced time interval
+  is insufficient for the retriever to reach the T. By taking advantage of the
+  gap left open on the other side of the court, the player pins the opponent
+  into the other corner. </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcs tm intr opnt strch hts hrd plyr crs crts</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1037" type="#_x0000_t75" style='width:213pt;height:162pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image021.jpg"
+    o:title="tctcs tm intrvls str hrd crs crt  vly crs crt 1cut"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="284" height="216" src="SQUASH IN THE VEINS 9c_files/image022.jpg" v:shapes="_x0000_i1037"><![endif]><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1038" type="#_x0000_t75" style='width:208.5pt;height:162pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image023.jpg"
+    o:title="tctcs tm intrvls str hrd crs crt  vly crs crt 2.cutjpg"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="278" height="216" src="SQUASH IN THE VEINS 9c_files/image024.jpg" v:shapes="_x0000_i1038"><![endif]><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:teal"><o:p></o:p></span></p>
+  <table border="0" cellspacing="0" cellpadding="0" style="border-collapse: collapse;  mso-padding-alt: 0cm 3.5pt 0cm 3.5pt; border-style: none; border-width: medium" width="672">
+   <tr>
+    <td width="307" valign="top" style=" padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm">
+    <p class="MsoBodyText"><span style="color:teal">The player behind is about to
+    drive hard.<o:p></o:p></span></p>
+    </td>
+    <td width="4" valign="top" style=" border-left-style: none; border-left-width: medium;    padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm">
+    <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:teal"><o:p></o:p></span></p>
+    </td>
+    <td width="37" valign="top" style=" border-left-style: none; border-left-width: medium;    padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm">
+    <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:teal"><o:p></o:p></span></p>
+    </td>
+    <td width="326" valign="top" style=" border-left-style: none; border-left-width: medium;    padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm">
+    <p class="MsoBodyText"><span style="color: teal">T</span><span style="color:teal">he
+    gap on the left side of the court is huge. this would permit the player to
+    execute a cross-court, which dies in the back corner.<o:p></o:p></span></p>
+    </td>
+   </tr>
+  </table>
+  <p class="MsoBodyText"><span style="color:teal"><span style="mso-spacerun:
+  yes">     </span><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Example 3. The opponent is
+  not stretched and plays a fairly slow shot down the wall. This situation may
+  arise when, for example, a tired opponent tries to slow the pace.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">In this case, the opponent is
+  equidistant to the two back corners. The players decision should be based on
+  the playing pattern he is trying to construct. That is, whether he wishes to
+  keep play on the forehand or backhand side.<span style="mso-spacerun: yes"> 
+  </span>He also has the choice to use a bit of deception, as the slow incoming
+  ball permits him time to do so. The player shapes up for the cross-court
+  volley, but still manages to hit straight into the gap.<span style="mso-spacerun: yes">   </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="mso-spacerun: yes"> </span></i></b></span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcs tm intr opnt nt strch hg slw bll crs crt to drv</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1039" type="#_x0000_t75" style='width:200.25pt;height:150pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image025.jpg"
+    o:title="tctcs tm intrvls slw bl crs crt pstn thn drvs"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="267" height="200" src="SQUASH IN THE VEINS 9c_files/image026.jpg" v:shapes="_x0000_i1039"><![endif]><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1040" type="#_x0000_t75" style='width:200.25pt;height:150pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image027.jpg"
+    o:title="tctcs tm intrvls slw bl crs crt pstn thn drvs 1"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="267" height="200" src="SQUASH IN THE VEINS 9c_files/image028.jpg" v:shapes="_x0000_i1040"><![endif]><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:teal">By placing his right foot well
+  behind the ball, the player in the dark shirt mimics the position for the
+  cross-court, before hitting hard down the wall.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Example 4. The opponent is not stretched and hits a hard drive
+  down the wall. The hard drive is not tight and within the players reach. The
+  opponent has been trying to increase the pace of the game by hitting hard,
+  moving fast around the court and trying to volley frequently.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">In this case, volleying down
+  the wall is the better choice. The opponent was not stretched and therefore,
+  easily moves out of the back corner with a lot of speed and momentum. The
+  cross court would allow him continuous, fluid movement. The volley drive
+  chosen here, would make him stop and change direction. This is harder work
+  for him and would help disrupt his rhythm. The concept is the same as in </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><a href="#the cross-court volley by the player"><span style="color:aqua;text-decoration:none;text-underline:none">this ex<span style="mso-bookmark:_Hlt526162563"><span style="mso-bookmark:_Hlt526163099"></span>a</span><span style="mso-bookmark:_Hlt526162422"><span style="mso-bookmark:_Hlt526163089"></span>m</span><span style="mso-bookmark:_Hlt526162577">p</span>le</span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"> where two fast cross-court shots are played.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">This choice of shot is valid
+  unless it conflicts with the player's original rally plan. For example, a
+  player may have decided to play to a certain pattern or continue to pressure
+  the opponent on a weaker side. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Example 5. The opponent is
+  stretched and plays a fairly slow cross-court.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">The slow cross-court is ideal
+  food for deception. The player should delay his shot, make the opponent go
+  through the effort of coming forward and covering the other side of the
+  court, and then play the cross-court volley. </span><b style="mso-bidi-font-weight:
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tctcs tm intr opnt strch hts slw crs crt dly 3</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1041" type="#_x0000_t75" style='width:206.25pt;height:154.5pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image029.jpg"
+    o:title="tctcs tm intrvls slw crs crt dly thn crs crts 1"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="275" height="206" src="SQUASH IN THE VEINS 9c_files/image030.jpg" v:shapes="_x0000_i1041"><![endif]><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="3" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="297" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1042" type="#_x0000_t75" style='width:205.5pt;height:154.5pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image031.jpg"
+    o:title="tctcs tm intrvls slw crs crt dly thn crs crts 2"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="274" height="206" src="SQUASH IN THE VEINS 9c_files/image032.jpg" v:shapes="_x0000_i1042"><![endif]><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><span style="mso-spacerun:
+  yes">     </span></span><span style="color:teal">The violent
+  stopping-starting action makes the retriever slow in changing direction.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Example 6. The opponent is
+  stretched, but manages to hit a hard cross-court.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">The fast return made by the
+  retriever translates into less time elapsed between his shot and the players
+  volley. The reduced time interval would be insufficient for the retriever to
+  reach the T. By hitting a straight volley and taking advantage of the gap
+  left open on the other side of the court, the player pins the opponent into
+  the other corner. (Observe your opponent. If he is the type that overreacts
+  when feels late, and rushes across the court, a cross-court volley could
+  catch him out)<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="296" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1043" type="#_x0000_t75" style='width:206.25pt;height:154.5pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image033.jpg"
+    o:title="tctcs tm intrvls hrd crs crt drv in gp 3"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="275" height="206" src="SQUASH IN THE VEINS 9c_files/image034.jpg" v:shapes="_x0000_i1043"><![endif]><o:p></o:p></span></p>
+  </td>
+  <td width="12" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><u><span style="color:silver"><o:p></o:p></span></u></p>
+  </td>
+  <td width="9" colspan="2" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><u><span style="color:silver"><o:p></o:p></span></u></p>
+  </td>
+  <td width="291" valign="top" style="  border-left-style: none; border-left-width: medium;  border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1044" type="#_x0000_t75" style='width:206.25pt;height:153.75pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 9c_files/image035.jpg"
+    o:title="tctcs tm intrvls hrd crs crt drv in gp 4"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="275" height="205" src="SQUASH IN THE VEINS 9c_files/image036.jpg" v:shapes="_x0000_i1044"><![endif]><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><span style="mso-spacerun:
+  yes">  </span></span><span style="color:teal"><span style="mso-spacerun:
+  yes">  </span>The player in front who volleys very early hits a penetrating
+  drive to stretch the retriever</span><span style="color:silver">.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><u><span style="color:silver"><o:p></o:p></span></u></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver">Example 7. The opponent is
+  not stretched and hits a hard cross-court.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><span style="color:silver"><a name="The cross-court volley by the player">The cross-court volley by the
+  player</a> in the green shirt is an effective wrong-footing shot. </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>tm intrvls crs crt crs crt</em></span></span><![if !supportNestedAnchors]><![endif]><span style="mso-spacerun: yes">  </span></span></i></b><span style="color:silver">Here, the player in the grey shirt has tried the hard
+  cross-court to get the other off the T and into the opposite corner. His idea
+  is to attack and move fast to gain control of the T. The reduced time
+  interval and his fast movement forward put him in some difficulty when his
+  cross-court is not wide enough. If the player in grey had been stretched
+  before playing the cross-court, the volley drive by the player in green,
+  would have been the right response. (As in example above.) <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="632" colspan="5" valign="top" style="   border-top-style: none; border-top-width: medium;  padding-left: 3.1pt; padding-right: 3.1pt; padding-top: 0cm; padding-bottom: 0cm">
+  <p class="MsoBodyText"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <![if !supportMisalignedColumns]>
+ <tr height="0">
+  <td width="304" style="border-style: none; border-width: medium"></td>
+  <td width="20" style="border-style: none; border-width: medium"></td>
+  <td width="11" style="border-style: none; border-width: medium"></td>
+  <td width="7" style="border-style: none; border-width: medium"></td>
+  <td width="299" style="border-style: none; border-width: medium"></td>
+ </tr>
+ <![endif]>
+</table>
+
+<p class="MsoNormal"><span style="font-size:48.0pt;mso-bidi-font-size:10.0pt;
+font-family:&quot;Lucida Sans Unicode&quot;;color:aqua;mso-ansi-language:EN-GB"><span style="mso-spacerun: yes">                </span><a href="squash in the veins 9d-2.html"><span style="color:aqua;text-decoration:
+none;text-underline:none">&#8681;</span></a></span><span style="font-size:12.0pt;
+mso-bidi-font-size:10.0pt;mso-ansi-language:EN-GB"><o:p></o:p></span></p>
+
+</div>
+  </div>
+  <div class="chapter-nav-bar" style="margin-top:48px; margin-bottom:0; border-top:1px solid var(--border); border-bottom:none; padding-top:16px;">
+    <a href="SQUASH IN THE VEINS 9b.html">← Pressure your opponent and recognise difficulty cues</a>
+    <span class="center"><a href="index.html">↑ Index</a></span>
+    <a href="SQUASH IN THE VEINS 9f.html">→ Never change a winning game?</a>
+  </div>
+</div>
+</div>
+<script>
+// ── THEME ──
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') document.documentElement.classList.add('light');
+})();
+
+function toggleTheme() {
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  updateThemeButtons();
+}
+
+function updateThemeButtons() {
+  const isLight = document.documentElement.classList.contains('light');
+  document.querySelectorAll('.theme-btn-label').forEach(el => {
+    el.textContent = isLight ? 'Dark' : 'Light';
+  });
+  document.querySelectorAll('.theme-btn-icon').forEach(el => {
+    el.textContent = isLight ? '🌙' : '☀️';
+  });
+}
+
+document.querySelectorAll('#theme-toggle, #nav-theme-toggle').forEach(btn => {
+  btn.addEventListener('click', toggleTheme);
+});
+
+updateThemeButtons();
+
+// ── MOBILE NAV DRAWER ──
+const nav = document.getElementById('nav');
+const overlay = document.getElementById('nav-overlay');
+const menuBtn = document.getElementById('topbar-menu-btn');
+
+function openDrawer() {
+  nav.classList.add('open');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  nav.classList.remove('open');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+if (menuBtn) menuBtn.addEventListener('click', openDrawer);
+if (overlay) overlay.addEventListener('click', closeDrawer);
+
+// Close drawer when a chapter link is tapped
+document.querySelectorAll('.nav-chapter.available').forEach(a => {
+  a.addEventListener('click', closeDrawer);
+});
+
+// ── COLLAPSIBLE NAV PARTS ──
+document.querySelectorAll('.nav-part-title').forEach(el => {
+  el.addEventListener('click', () => {
+    el.closest('.nav-part').classList.toggle('collapsed');
+  });
+});
+
+// ── NAV SEARCH ──
+const searchInput = document.getElementById('nav-search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.toLowerCase();
+    document.querySelectorAll('.nav-chapter').forEach(ch => {
+      const label = ch.querySelector('.ch-label')?.textContent.toLowerCase() || '';
+      ch.style.display = (!q || label.includes(q)) ? '' : 'none';
+    });
+    document.querySelectorAll('.nav-part').forEach(part => {
+      const visible = [...part.querySelectorAll('.nav-chapter')]
+        .some(ch => ch.style.display !== 'none');
+      part.style.display = visible ? '' : 'none';
+      if (q) part.classList.remove('collapsed');
+    });
+  });
+}
+</script>
+</body>
+</html>

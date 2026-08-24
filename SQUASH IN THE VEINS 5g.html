@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DYNAMIC EQUILIBRIUM — Squash in the Veins</title>
+<style>
+:root {
+  --bg: #1a1a1a;
+  --surface: #242424;
+  --surface2: #2e2e2e;
+  --border: #3a3a3a;
+  --text: #e8e6e0;
+  --text-muted: #888;
+  --accent: #c8a96e;
+  --accent2: #e07050;
+  --missing: #555;
+  --nav-width: 300px;
+  --content-max: 820px;
+  --topbar-h: 52px;
+}
+
+:root.light {
+  --bg: #f5f2ed;
+  --surface: #ffffff;
+  --surface2: #ede9e3;
+  --border: #d5cfc6;
+  --text: #2a2520;
+  --text-muted: #7a7068;
+  --accent: #8a6a2a;
+  --accent2: #b84030;
+  --missing: #bbb;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+#nav {
+  width: var(--nav-width);
+  min-width: var(--nav-width);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+}
+
+#nav-header {
+  padding: 20px 16px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+#nav-header a {
+  text-decoration: none;
+  color: inherit;
+}
+
+#nav-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+#nav-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+#nav-search {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+#nav-search input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 12px;
+  padding: 6px 10px;
+  outline: none;
+}
+
+#nav-search input:focus {
+  border-color: var(--accent);
+}
+
+#nav-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+
+.nav-part {
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-part-title {
+  padding: 10px 14px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.nav-part-title:hover { color: var(--text); }
+.nav-part-title .arrow { font-size: 9px; transition: transform 0.2s; }
+.nav-part.collapsed .arrow { transform: rotate(-90deg); }
+.nav-part.collapsed .nav-chapters { display: none; }
+
+.nav-chapter {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 14px 5px 20px;
+  text-decoration: none;
+  line-height: 1.35;
+  border-radius: 0;
+  transition: background 0.12s;
+}
+
+.nav-chapter:hover { background: var(--surface2); }
+
+.nav-chapter.active {
+  background: var(--surface2);
+  border-left: 2px solid var(--accent);
+  padding-left: 18px;
+}
+
+.nav-chapter.available { color: var(--text); }
+.nav-chapter.missing   { color: var(--missing); cursor: default; pointer-events: none; }
+
+.nav-chapter .ch-num {
+  font-size: 10px;
+  color: var(--text-muted);
+  min-width: 22px;
+  flex-shrink: 0;
+}
+
+.nav-chapter.missing .ch-num { opacity: 0.5; }
+
+.nav-chapter .ch-label { flex: 1; }
+
+.nav-chapter .ch-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+.nav-chapter.available .ch-dot { background: var(--accent); }
+.nav-chapter.missing   .ch-dot { background: var(--border); }
+
+/* ── MAIN CONTENT ── */
+#content {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* index page */
+.index-hero {
+  width: 100%;
+  max-width: var(--content-max);
+  padding: 60px 40px 40px;
+}
+
+.index-hero h1 {
+  font-size: 36px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.index-hero .byline {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+
+.coverage-bar {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+}
+
+.coverage-bar .bar-outer {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.coverage-bar .bar-inner {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.coverage-bar .pct { color: var(--accent); font-weight: 700; }
+.coverage-bar .label { color: var(--text-muted); }
+
+.index-part {
+  margin-bottom: 36px;
+  max-width: var(--content-max);
+  width: 100%;
+  padding: 0 40px;
+}
+
+.index-part h2 {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.index-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.index-chapter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.12s;
+}
+
+.index-chapter.available {
+  color: var(--text);
+}
+
+.index-chapter.available:hover { background: var(--surface2); }
+
+.index-chapter.missing {
+  color: var(--missing);
+  cursor: default;
+  pointer-events: none;
+}
+
+.index-chapter .ch-badge {
+  font-size: 10px;
+  font-weight: 700;
+  width: 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.index-chapter.available .ch-badge { color: var(--accent); }
+.index-chapter.missing   .ch-badge { color: var(--missing); }
+
+.index-chapter .ch-title { flex: 1; }
+
+.index-chapter .ch-status {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.index-chapter.available .ch-status {
+  background: rgba(200, 169, 110, 0.15);
+  color: var(--accent);
+}
+
+.index-chapter.missing .ch-status {
+  background: var(--surface2);
+  color: var(--missing);
+}
+
+.index-chapter .ch-subs {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── CHAPTER CONTENT ── */
+.chapter-wrap {
+  width: 100%;
+  max-width: var(--content-max);
+  padding: 48px 48px 80px;
+}
+
+.chapter-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  gap: 12px;
+}
+
+.chapter-nav-bar a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.12s, color 0.12s;
+}
+
+.chapter-nav-bar a:hover { background: var(--surface2); color: var(--text); }
+.chapter-nav-bar .center { color: var(--text-muted); }
+
+/* Reset old Word HTML styles inside chapter body */
+.chapter-body * {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  line-height: 1.75 !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  max-width: 100% !important;
+}
+
+.chapter-body p, .chapter-body td, .chapter-body li, .chapter-body span {
+  font-size: 15px !important;
+}
+
+/* Promoted headings — these were MsoHeading9/8/7 or large bold red text */
+.chapter-body h2.ch-heading {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: var(--accent2) !important;
+  margin: 32px 0 12px !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.02em;
+  border: none !important;
+}
+
+.chapter-body h3.ch-heading {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--accent) !important;
+  margin: 24px 0 8px !important;
+  line-height: 1.35 !important;
+  border: none !important;
+}
+
+/* Any remaining un-promoted MSO heading classes */
+.chapter-body .MsoHeading7,
+.chapter-body .MsoHeading8,
+.chapter-body .MsoHeading9 {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--accent) !important;
+}
+
+/* Strip color from inline spans inside headings — heading color takes over */
+.chapter-body h2.ch-heading *,
+.chapter-body h3.ch-heading * {
+  color: inherit !important;
+  font-size: inherit !important;
+}
+
+/* Preserve red accent color on inline body text (section labels etc.) */
+.chapter-body [style*="color:red"],
+.chapter-body [style*="color: red"] {
+  color: var(--accent2) !important;
+}
+
+.chapter-body img {
+  max-width: 100%;
+  height: auto !important;
+  display: block;
+  margin: 20px auto;
+  border-radius: 4px;
+}
+
+.chapter-body table {
+  border-collapse: collapse;
+  width: 100% !important;
+  border: none !important;
+}
+
+.chapter-body td, .chapter-body th {
+  vertical-align: top;
+  padding: 4px 8px;
+  border: none !important;
+}
+
+.chapter-body p {
+  margin-bottom: 0.85em;
+  text-align: justify;
+}
+
+/* Named anchors (jump targets) — not links, no underline */
+.chapter-body a[name]:not([href]) {
+  color: inherit !important;
+  text-decoration: none !important;
+  pointer-events: none;
+}
+
+/* Real navigation links */
+.chapter-body a[href] {
+  color: var(--accent) !important;
+  text-decoration: underline;
+}
+
+/* video placeholder */
+.video-placeholder {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 20px 0;
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.video-placeholder .icon { font-size: 24px; }
+
+/* legend on index */
+.legend {
+  display: flex;
+  gap: 20px;
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  max-width: var(--content-max);
+  width: 100%;
+  padding: 0 40px;
+  align-items: center;
+}
+
+.legend .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.legend .dot.av { background: var(--accent); }
+.legend .dot.mi { background: var(--border); }
+
+/* ── TOP BAR (mobile + desktop) ── */
+#topbar {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  z-index: 200;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#topbar-menu-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#topbar-menu-btn:active { background: var(--surface2); }
+
+#topbar-title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none;
+}
+
+#theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.12s, color 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#theme-toggle:active { background: var(--surface2); }
+
+/* Desktop: show toggle inside the nav header instead */
+#nav-theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.12s, color 0.12s;
+  margin-top: 10px;
+}
+
+#nav-theme-toggle:hover { background: var(--surface2); color: var(--text); }
+
+/* Mobile nav drawer */
+#nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 299;
+}
+
+#nav-overlay.open { display: block; }
+
+#nav.drawer {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 300;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+  width: min(300px, 85vw);
+  box-shadow: 4px 0 24px rgba(0,0,0,0.4);
+}
+
+#nav.drawer.open {
+  transform: translateX(0);
+}
+
+@media (max-width: 860px) {
+  #topbar { display: flex; }
+
+  body { padding-top: var(--topbar-h); }
+
+  /* nav becomes a drawer on mobile */
+  #nav {
+    height: 100%;
+    position: fixed;
+  }
+
+  /* desktop theme toggle hidden on mobile (use topbar one) */
+  #nav-theme-toggle { display: none; }
+
+  .chapter-wrap { padding: 24px 18px 80px; }
+  .index-hero   { padding: 28px 18px 24px; }
+  .index-part   { padding: 0 18px; }
+  .legend       { padding: 0 18px; }
+
+  .index-hero h1 { font-size: 26px; }
+
+  .coverage-bar { flex-wrap: wrap; gap: 8px; }
+  .coverage-bar .bar-outer { min-width: 100%; order: 3; }
+
+  .chapter-nav-bar { font-size: 13px; }
+  .chapter-nav-bar a { padding: 8px 6px; }
+
+  .chapter-nav-bar a { padding: 8px 4px; font-size: 12px; }
+}
+
+@media (min-width: 861px) {
+  /* desktop: topbar hidden, toggle lives in sidebar */
+  #topbar { display: none; }
+  #theme-toggle { display: none; }
+  #nav.drawer { transform: none; position: sticky; }
+  #nav-overlay { display: none !important; }
+}
+</style>
+
+</head>
+<body>
+<!-- Mobile top bar -->
+<div id="topbar">
+  <button id="topbar-menu-btn" aria-label="Open menu">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/>
+    </svg>
+  </button>
+  <a id="topbar-title" href="index.html">Squash in the Veins</a>
+  <button id="theme-toggle" aria-label="Toggle theme">
+    <span class="theme-btn-icon">☀️</span>
+    <span class="theme-btn-label">Light</span>
+  </button>
+</div>
+<!-- Mobile overlay -->
+<div id="nav-overlay"></div>
+<nav id="nav" class="drawer">
+
+      <div id="nav-header">
+        <a href="index.html">
+          <div id="nav-title">Squash in the Veins</div>
+          <div id="nav-subtitle">Egyptian Squash Federation — c. 2001</div>
+        </a>
+        <button id="nav-theme-toggle" aria-label="Toggle theme">
+          <span class="theme-btn-icon">☀️</span>
+          <span class="theme-btn-label">Light</span>
+        </button>
+      </div>
+      <div id="nav-search">
+        <input id="nav-search-input" type="text" placeholder="Filter chapters…" autocomplete="off">
+      </div>
+      <div id="nav-body">
+    
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 1 — THE RACKET & TECHNIQUE <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 1a.html"><span class="ch-num">1A</span><span class="ch-label">PROLOGUE</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1B</span><span class="ch-label">GET TO GRIPS</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 1c.html"><span class="ch-num">1C</span><span class="ch-label">TECHNIQUE- That's Magic</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1D</span><span class="ch-label">Errors often committed by players, and their corresponding solutions</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1E</span><span class="ch-label">THE BACKHAND</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1F</span><span class="ch-label">Errors often committed by players, and their corresponding solutions</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 1h.html"><span class="ch-num">1H</span><span class="ch-label">TOP SECRET</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 1j.html"><span class="ch-num">1J</span><span class="ch-label">IS IT RIGHT TO ALWAYS USE THE CORRECT FOOT?</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1K</span><span class="ch-label">Why do top players often use the &quot;incorrect&quot; foot?</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">1M</span><span class="ch-label">Avoiding the disadvantages of such positions</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 2 — CALLING THE SHOTS <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">2A</span><span class="ch-label">CALLING THE SHOTS</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 2b.html"><span class="ch-num">2B</span><span class="ch-label">THE CROSS-COURT</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">2C</span><span class="ch-label">THE DROP SHOT</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">2D</span><span class="ch-label">Forehand Drop from the T</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">2E</span><span class="ch-label">The Drop-Shot from the front court ( the counter drop )</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">2F</span><span class="ch-label">The Drop-Shot off the back wall</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 3 — ADVANCED SHOTS <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">3A</span><span class="ch-label">The Cross-Court Drop</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3B</span><span class="ch-label">THE SIDE-WALL BOAST</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3C</span><span class="ch-label">The Backhand Boast</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3D</span><span class="ch-label">The Boast played at the front court</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3E</span><span class="ch-label">THE LOB</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3F</span><span class="ch-label">The Forehand Lob From the back Court</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3G</span><span class="ch-label">THE MID-WALL DROP</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">3H</span><span class="ch-label">THE KILL-SHOT</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 4 — THE VOLLEY & BACK CORNERS <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 4a.html"><span class="ch-num">4A</span><span class="ch-label">THE VOLLEY</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4B</span><span class="ch-label">The Cross-Court played on the volley</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4C</span><span class="ch-label">The Volley Drop</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4D</span><span class="ch-label">The Cross-Court Volley Drop</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4E</span><span class="ch-label">The Volley Boast</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4F</span><span class="ch-label">The Lob played on the volley</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4G</span><span class="ch-label">THE BACK CORNERS</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4J</span><span class="ch-label">Getting beginners started- forehand side</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4H</span><span class="ch-label">THE SERVICE</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">4K</span><span class="ch-label">Practising the Return of Serve</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part">
+<div class="nav-part-title">PART 5 — MOVEMENT <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">5A</span><span class="ch-label">PREPARE TO MOVE</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5B</span><span class="ch-label">A more difficult example- for advanced players</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5C</span><span class="ch-label">Movement to the back and returning to the middle- for beginners</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5D</span><span class="ch-label">Back court movement- for advanced players</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5E</span><span class="ch-label">Retrieving the power drive</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">5F</span><span class="ch-label">Responding to a cross-court</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available active" href="SQUASH IN THE VEINS 5g.html"><span class="ch-num">5G</span><span class="ch-label">DYNAMIC EQUILIBRIUM</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 6 — PHYSICAL CONDITIONING <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">6A</span><span class="ch-label">PHYSICAL CONDITIONING</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6B</span><span class="ch-label">On court power training</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6C</span><span class="ch-label">Exercises for the various muscles and muscle groups of the upper body</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6D</span><span class="ch-label">The deltoids</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6E</span><span class="ch-label">The dorsal muscles</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6F</span><span class="ch-label">The lumbar muscles</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6G</span><span class="ch-label">The shape of an upper body session</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">6H</span><span class="ch-label">LARGE MUSCLE GROUP TOTAL-BODY-SET-TRAINING</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 7 — TACTICS <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">7A</span><span class="ch-label">PLYOMETRIC TRAINING</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7B</span><span class="ch-label">QUICK FEET - TRAINING FOR RAPID FOOT MOVEMENT</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7C</span><span class="ch-label">SETTING UP A TRAINING PROGRAM</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7D</span><span class="ch-label">ADVISE ON TRAINING AND PRACTISE FOR CLUB PLAYERS-</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7E</span><span class="ch-label">STRETCHING TO STRETCH YOUR OPPONENT</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">7F</span><span class="ch-label">MOBILITY</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 8 — PSYCHOLOGY & TRAINING <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 8a.html"><span class="ch-num">8A</span><span class="ch-label">DECEPTION</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8B</span><span class="ch-label">Using The Body</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8C</span><span class="ch-label">Deceptive Variations Per Type of Shot</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8D</span><span class="ch-label">The Drop as the Primary Shot</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8E</span><span class="ch-label">From the front court</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8G</span><span class="ch-label">On the volley</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">8H</span><span class="ch-label">The Boast as the Primary Shot</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 9 — THE COMPLETE PLAYER <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 9a.html"><span class="ch-num">9A</span><span class="ch-label">Introduction</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 9b.html"><span class="ch-num">9B</span><span class="ch-label">Pressure your opponent and recognise difficulty cues</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 9c.html"><span class="ch-num">9C</span><span class="ch-label">Not seeing is believing</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">9D</span><span class="ch-label">Crossing paths</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">9E</span><span class="ch-label">Tracing players movement for better tactical play</span><span class="ch-dot"></span></a>
+<a class="nav-chapter available" href="SQUASH IN THE VEINS 9f.html"><span class="ch-num">9F</span><span class="ch-label">Never change a winning game?</span><span class="ch-dot"></span></a>
+</div></div>
+<div class="nav-part  collapsed">
+<div class="nav-part-title">PART 10 — APPENDIX <span class="arrow">▾</span></div>
+<div class="nav-chapters">
+<a class="nav-chapter missing" href=#><span class="ch-num">10A</span><span class="ch-label">GAME PSYCHOLOGY- Its all in the head</span><span class="ch-dot"></span></a>
+<a class="nav-chapter missing" href=#><span class="ch-num">10B</span><span class="ch-label">MAKING THE MOST OUT OF YOUR PRACTISE GAMES</span><span class="ch-dot"></span></a>
+</div></div>
+</div></nav>
+<div id="content">
+
+<div class="chapter-wrap">
+  
+<div class="chapter-nav-bar">
+  <a href="SQUASH IN THE VEINS 4a.html">← THE VOLLEY</a>
+  <span class="center"><a href="index.html">↑ Index</a></span>
+  <a href="SQUASH IN THE VEINS 8a.html">→ DECEPTION</a>
+</div>
+  <div class="chapter-body">
+    <div class="Section1">
+
+<table border="0" cellspacing="0" cellpadding="0" style="margin-left:9.35pt;
+ border-collapse:collapse;border:none;
+ mso-padding-alt:0cm 3.1pt 0cm 3.1pt">
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <h5><span style="font-size:18.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
+  EN-GB;font-style:normal;mso-bidi-font-style:italic">DYNAMIC EQUILIBRIUM</span><span style="mso-ansi-language:EN-GB"><o:p></o:p></span></h5>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><i style="mso-bidi-font-style:normal"><span style="color:silver"><o:p></o:p></span></i></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">The
+  precision <a name="in movement while going">in movement while going</a>
+  forward, and
+  the proper stance or posture while moving backward allows the player to
+  change direction at any given moment while going into, or out of the court's corners. Loss of dynamic equilibrium would impede
+  the player from doing so. Even when the player stops into position and hits
+  the ball, he is never still. There is always some part of his body moving.
+  Hence, our great interest in dynamic, rather than static balance. In some
+  cases, while a player is executing a shot and his legs seem perfectly still,
+  it may seem that all he has to do is hold that static position while he hits
+  the ball. Such reasoning is not realistic, as it does not take into account
+  the movement of the players arms and shoulders. Therefore, some degree of
+  weight transfer does occur and the player must learn to both counterbalance,
+  and make use of these forces. However, most important of all, his muscle
+  fibres must become sensitive enough to detect variations and respond accordingly.
+  The muscle fibres can twitch and adjust; thanks to our body's built in
+  sensors which fire impulses back and forth. Dynamic balance could be best
+  understood as the management of unstable equilibrium. A finely tuned nervous
+  system, which reacts at subconscious level, permits top sportsmen the ability
+  to control movement. However, technique, co-ordination and posture are
+  cultivated also consciously to achieve improvement. Posture is important
+  because a well-positioned centre of gravity is the key to efficient movement.
+  <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">Moving
+  slowly to an easy ball may render the task fairly simple. But, what happens
+  when the striker is coming in at full speed and has to hit the ball very
+  hard? The notion of dynamic equilibrium becomes very important. In this case,
+  the forces involved are huge and the athletes muscles and nervous system
+  must be finely tuned to cope adequately. Also, a player must strive to have a
+  low centre of gravity. Without a low centre of gravity, maintaining balance
+  would become almost impossible and the muscular exertion would be immense. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">Any
+  aspiring player will have noticed the difficulty of making a good return when
+  the opponents shot is clinging to the sidewall. The problem is compounded
+  when the retriever has to move fast before actually reaching the ball.
+  Without good dynamic balance, at worse the racket will end up in the changing
+  room bin. At best, the player will mishit the ball. There is no point in
+  being the fastest on a squash court when every tight drop shot is retrieved into
+  the middle of the court or results in a stroke awarded. Being fit and fast is
+  only rewarding when the quality of retrieving permits the player to regain
+  some control of the T.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver"><a name="How is dynamic equilibrium">How
+  is dynamic equilibrium</a> defined, tested, and improved in academic terms? This refers us to the work done by Prof. Dario
+  Riva, Director of the department of research at the Scuola Universitaria
+  Interfacolta` in Scienze Motorie di Torino.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="283" valign="top" style="width:212.45pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">Subjects
+  are tested on a single axis balance board equipped with sensors. The sensors are
+  capable of graphing the inclination of the board. The graphs are updated
+  constantly with no time lag on a screen in front of the subject. The visual
+  feedback permits the subject to make a much greater number of adjustments per
+  second compared to the same conditions without the graphs. The task may
+  become easier but the benefits are much greater with visual feedback. The
+  greater number of subconscious adjustment processed by the archaic part of
+  the brain provide the greatest benefits in terms of unstable equilibrium
+  management.<span style="mso-spacerun: yes">  </span><o:p></o:p></span></p>
+  </td>
+  <td width="11" valign="top" style="width:8.0pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="12" colspan="2" valign="top" style="width:8.8pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="141" valign="top" style="width:105.85pt;
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver"><!--[if gte vml 1]><v:shapetype
+   id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t"
+   path="m@4@5l@4@11@9@11@9@5xe" filled="f" stroked="f">
+   <v:stroke joinstyle="miter"/>
+   <v:formulas>
+    <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+    <v:f eqn="sum @0 1 0"/>
+    <v:f eqn="sum 0 0 @1"/>
+    <v:f eqn="prod @2 1 2"/>
+    <v:f eqn="prod @3 21600 pixelWidth"/>
+    <v:f eqn="prod @3 21600 pixelHeight"/>
+    <v:f eqn="sum @0 0 1"/>
+    <v:f eqn="prod @6 1 2"/>
+    <v:f eqn="prod @7 21600 pixelWidth"/>
+    <v:f eqn="sum @8 21600 0"/>
+    <v:f eqn="prod @7 21600 pixelHeight"/>
+    <v:f eqn="sum @10 21600 0"/>
+   </v:formulas>
+   <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+   <o:lock v:ext="edit" aspectratio="t"/>
+  </v:shapetype><v:shape id="_x0000_i1025" type="#_x0000_t75" style='width:108.75pt;
+   height:191.25pt'>
+   <v:imagedata src="./SQUASH IN THE VEINS 5g_files/image001.jpg"
+    o:title="equilibriumfoto"/>
+  </v:shape><![endif]--><![if !vml]><img width="145" height="255" src="SQUASH IN THE VEINS 5g_files/image001.jpg" v:shapes="_x0000_i1025"><![endif]><o:p></o:p></span></p>
+  </td>
+  <td width="141" valign="top" style="width:105.85pt;
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">Photo
+  courtesy of <o:p></o:p></span></p>
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">Delos
+  International<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">There
+  are three distinct methods for &quot;regaining equilibrium&quot;. (Regaining
+  equilibrium is stated as opposed to &quot;maintaining equilibrium&quot;. This
+  is more accurate, as conditions are always changing as the balance board
+  oscillates. &quot;Maintaining equilibrium&quot; may be misinterpreted and
+  thought to imply static conditions. As we are discussing unstable equilibrium
+  management, referring to constant adjustments to regain equilibrium renders
+  the concept clearer. Note that in most cases, a good athlete will make micro
+  adjustments that may make the position seem static. In reality it is dynamic
+  and changing.)<span style="mso-spacerun: yes">  </span>a) The use of the arms
+  to counterbalance the board's inclinations, b) the use of the upper body and
+  hips to readjust the body's centre of gravity, and finally, c) the use of the
+  leg joints to adapt. This final method is the most refined and precise of the
+  three, and used by top sportsmen. The nervous system and its interaction with
+  the muscle cells, to twitch, adjust, and reposition the joints, all occurs at
+  a local level without conscious intervention by the brain. The adjustments
+  are also minimal, but most frequent, permitting the subject to maintain the
+  original posture. Hence, rendering it the most refined management
+  system.<span style="mso-spacerun: yes">  </span><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">In
+  order to achieve the most amount of neuro-motor stimulation in the legs for
+  optimal unstable equilibrium management, the subject is instructed to place
+  the hands onto his hips to exclude the use of the arms as a balancing agent.
+  A sensor is placed on the spine, just below the neck. This sensor gives
+  instant graphic feedback on the screen in front of the subject. The graphs
+  indicate any sideways inclinations by the truck. The subject must try to
+  eliminate such compensation. That is, use of the upper body and hips should
+  be excluded in order to rely on the lower limb as the sole management system
+  working together with the visual feedback.<span style="mso-spacerun: yes"> 
+  </span><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">This
+  is just a brief summary of professor Riva's work. The professor's work also
+  explains and tests the benefits of combining dynamic equilibrium exercises
+  with weight training to achieve greater gains. More information could be
+  found at </span><span style="color:aqua"><a href="https://web.archive.org/web/20220715131858/http://www.ilfisioterapista.it/"><span style="color:aqua">www.ilfisioterapista.it</span></a>
+  </span><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver"><a name="Even though a squash player is">Even
+  though a squash player is</a> moving and the court
+  floor is stable, parallels could be drawn and useful insight is gained. The
+  work carried out in the laboratory confirms: <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="margin-left:0cm;text-align:justify;text-indent:
+  0cm;mso-list:l7 level1 lfo12;tab-stops:list 18.0pt"><![if !supportLists]><span style="color:silver">a)<span style="font:7.0pt &quot;Times New Roman&quot;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span></span><![endif]><span style="color:silver">The importance of posture
+  and a correctly positioned centre of gravity. For example, try staying on the
+  board while constantly leaning to one side or backward. The task becomes
+  almost impossible. Compare this to correct posture, which must be maintained
+  during acceleration off the T, entry and exit into the corners.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="margin-left:0cm;text-align:justify;text-indent:
+  0cm;mso-list:l7 level1 lfo12;tab-stops:list 18.0pt"><![if !supportLists]><span style="color:silver">b)<span style="font:7.0pt &quot;Times New Roman&quot;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span></span><![endif]><span style="color:silver">The interaction between
+  agonist and antagonist muscles. Opposing muscles and muscle groups together
+  with stabiliser muscles work to manage balance and posture. If the
+  interaction is excessive while a player is on court, fluid movement is
+  hampered. Hence, the importance of relaxation. The system must be finely
+  tuned so that only the least indispensable muscle fibres must work to manage
+  balance, while only the interested specialised muscles must work to propel
+  the player into the desired direction. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="margin-left:0cm;text-align:justify;text-indent:
+  0cm;mso-list:l7 level1 lfo12;tab-stops:list 18.0pt"><![if !supportLists]><span style="color:silver">c)<span style="font:7.0pt &quot;Times New Roman&quot;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span></span><![endif]><span style="color:silver">Unstable equilibrium
+  management can be achieved with great energy expenditure (if the arms, upper
+  body, and hips are utilised), or with minimal effort if management is finely
+  tuned and limited to the legs in association with correct posture and useful
+  visual feedback.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="margin-left:0cm;text-align:justify;text-indent:
+  0cm;mso-list:l7 level1 lfo12;tab-stops:list 18.0pt"><![if !supportLists]><span style="color:silver">d)<span style="font:7.0pt &quot;Times New Roman&quot;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span></span><![endif]><span style="color:silver">During a situation of unstable
+  equilibrium, a far greater number of nerve impulses are firing and
+  interacting with the leg muscles for prompt readjustment, than during a
+  situation of static balance. This infers that remaining on the heals of both
+  feet with legs well bent produces a position that is too static and
+  unfavourable for reflex reactions off the T.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">e)
+  Finally, but probably most important of all. Dynamic balance management
+  through local<span style="mso-spacerun: yes">               
+  </span>interaction between nerve and muscle fibres with the exclusion of our
+  conscious thought process, underlines the importance of training to render a
+  movement or stance automatic. Our sensory system works in collaboration with
+  the most antique part of the brain. It is as if our muscles have a brain of
+  their own. Hence, the importance of repeating an action and adopting learning
+  techniques which permit the muscles to &quot;feel&quot; and
+  &quot;understand&quot; what they are doing. Relate this to the advice given
+  to coaches and players in the <b style="mso-bidi-font-weight:normal"><span style="mso-bidi-font-style:italic">sections on technique and movement</span></b>.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">The
+  section on training is full of exercises to improve fitness and court
+  movement. If you would like to see those devised to improve specific dynamic
+  balance, </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:
+  normal"><span style="color:aqua"><a href="XINDEX%20X-2.html#improving dynamic"><span style="color:aqua;text-decoration:none;text-underline:none">click<span style="mso-bookmark:_Hlt509116890">
+  </span><span style="mso-bookmark:_Hlt509808492">h</span><span style="mso-bookmark:_Hlt509116802">e</span><span style="mso-bookmark:_Hlt509116757">r</span>e</span></a><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver">.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <h3 class="ch-heading"><span style="font-size:18.0pt;mso-bidi-font-size:10.0pt;color:red;mso-bidi-font-style:
+  italic">CHANGING DIRECTION </span><span style="font-size: 18.0pt; mso-bidi-font-size: 10.0pt; mso-bidi-font-style: italic"><a name="full of tactics and trickery">full
+  of tactics and trickery</a></span><i style="mso-bidi-font-style:normal"><span style="font-size:14.0pt;mso-bidi-font-size:10.0pt;color:red"><o:p></o:p></span></i></h3>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><i style="mso-bidi-font-style:normal"><span style="font-size:14.0pt;mso-bidi-font-size:
+  10.0pt;color:silver"><o:p></o:p></span></i></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">Squash
+  is a fantastic game, full of tactics and
+  trickery. Prompt reflexes will help a player survive. However, when it comes
+  to changing direction, no amount of reflexes and power combined can
+  substitute correct posture and balance. Directional change in this game is
+  constant and very abrupt. A clever squash player must smoothen the harshness
+  inherent to this game in order to reduce the effort required to chase the
+  ball around the court.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">In
+  the sections above, the correct stance during each moment of every imaginable
+  situation has been scrutinised. This small section will demonstrate that
+  dynamic balance and the awareness of its importance at all times, is a key
+  factor, in securing adequate court coverage. In other words, the player must
+  manage his body weight and inertia through correct posture and co-ordination.
+  <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">When
+  playing an easy rally at a comfortable pace, each player is subject to
+  directional changes. He/she may start off from the T, move forward to one of
+  the corners, stop, then return back to the middle. On returning to the
+  middle, he/she may pause for a fraction of a second, or immediately change
+  direction and set off to a different corner. This type of directional change
+  is the most simple, and is continuous during a match. When a player has a
+  clear idea of where he/she should go, everything is smooth. The problem may
+  arise when the pace of play is very high against an opponent who is clever at
+  disguising his shots, or often uses deception with good skills.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">Under
+  such conditions, a player may start off in the direction of one corner, then
+  suddenly have to adapt and change path towards another. In other words, the
+  player must be able to cope after being slightly wrong-footed. At this point,
+  it is important to realise that a player may go through a mental change of
+  direction, too. That is, he may initially, for a fraction of a second,
+  erroneously believe that the ball will end up in one corner, before
+  understanding that it will bounce into another. An experienced player may
+  often make such changes without committing himself in any particular
+  direction until he/she has a clear vision of where he should be heading.
+  Hence, the term, mental change of direction. <o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">In
+  order to cope best in any of the situations described above, there are two
+  rules to follow. The first regards body posture. The player must always
+  incline the upper body slightly forward. This is most important, either when
+  the player is standing on the T, or in motion around the court. At no moment
+  in time should the upper body be allowed to rock backwards or lose this
+  correct posture. The second rule is to be quick at taking the racket back and
+  turning the shoulders. Even when wrong-footed, a player should recover
+  towards the correct direction by first taking the racket back towards the
+  side to which he/she intends to move.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="283" valign="top" style="width:212.45pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">In
+  this example, the player believes to be on the receiving end of a shot in the
+  rear backhand corner, before realising that he should move into the rear
+  forehand side. Despite misreading the situation at first, he is hardly
+  affected. His quick reflexes with the hand, and the delayed action of the
+  feet, save him from stepping into the wrong direction.</span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span style="mso-spacerun: yes">   </span><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>Y chng of drctn bkhnd thn frhnd bc crnr crct</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="13" colspan="2" valign="top" style="width:9.6pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="10" valign="top" style="width:7.2pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="282" colspan="2" valign="top" style="width:211.7pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1026" type="#_x0000_t75" style='width:202.5pt;height:152.25pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 5g_files/image002.jpg"
+    o:title="chng of drctn sd vw 2"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="270" height="203" src="SQUASH IN THE VEINS 5g_files/image003.jpg" v:shapes="_x0000_i1026"><![endif]><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="283" valign="top" style="width:212.45pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1027" type="#_x0000_t75" style='width:206.25pt;height:154.5pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 5g_files/image004.jpg"
+    o:title="chng of drctn sd vw ln bk 2"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="275" height="206" src="SQUASH IN THE VEINS 5g_files/image005.jpg" v:shapes="_x0000_i1027"><![endif]><o:p></o:p></span></p>
+  </td>
+  <td width="13" colspan="2" valign="top" style="width:9.6pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="10" valign="top" style="width:7.2pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="282" colspan="2" valign="top" style="width:211.7pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">In
+  this exercise, the trainer or coach is standing at the front of the court,
+  giving indication towards one direction, then to another just after the
+  player begins to move. In the first example, the player makes the mistake of
+  leaning backwards to move to the rear.</span><b style="mso-bidi-font-weight:
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span style="mso-spacerun: yes">   </span><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>Y chng of drctn  sd thn sd thn frwrd err</em></span></span><![if !supportNestedAnchors]><![endif]><span style="mso-spacerun: yes">  </span></span></i></b><span style="color:silver">In
+  contrast, when the player leans forward and adopts the correct posture,
+  changing direction becomes smooth and simple. </span><b style="mso-bidi-font-weight:
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>Y chng of drctn 3</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="283" valign="top" style="width:212.45pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">The
+  following is an example of an initial forward movement, which is then
+  changed, and the player goes to the back. Again,<span style="mso-spacerun:
+  yes">  </span>the incorrect position of the upper body, slows down the
+  player, </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:
+  normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>Y chng of drctn  bkhnd frnt thn frhnd rr err</em></span></span><![if !supportNestedAnchors]><![endif]> </span></i></b><span style="color:silver">and
+  makes hard work of a situation which could have been resolved in an easier
+  way. </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:
+  normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>Y chng of drctn  frwd bkhnd thn frhnd bc crnr crct</em></span></span><![if !supportNestedAnchors]><![endif]><span style="mso-spacerun: yes">  </span><o:p></o:p></span></i></b></p>
+  <p class="MsoBodyText2" style="text-align:justify"><b style="mso-bidi-font-weight:
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></i></b></p>
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">Leaning
+  back to move backwards may seem like a good idea, but what would happen if <span style="mso-spacerun: yes"> </span>a player<span style="mso-spacerun: yes"> 
+  </span>has to<span style="mso-spacerun: yes">  </span>suddenly<span style="mso-spacerun: yes">  </span>change direction to<o:p></o:p></span></p>
+  </td>
+  <td width="13" colspan="2" valign="top" style="width:9.6pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="10" valign="top" style="width:7.2pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="282" colspan="2" valign="top" style="width:211.7pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1028" type="#_x0000_t75" style='width:200.25pt;height:150pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 5g_files/image006.jpg"
+    o:title="chng of drction err"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="267" height="200" src="SQUASH IN THE VEINS 5g_files/image007.jpg" v:shapes="_x0000_i1028"><![endif]><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">go
+  forward?<span style="mso-spacerun: yes">   </span></span><b style="mso-bidi-font-weight:
+  normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>Y chng of drctn  err lns bk</em></span></span><![if !supportNestedAnchors]><![endif]><span style="mso-spacerun: yes">  </span></span></i></b><span style="color:silver">Now
+  view how the ideal position of the trunk permits the player to readily
+  push-off in whichever direction. </span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:normal"><span style="color:aqua"><span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>Y chng of drctn  frhnd thn bkhnd frnt crnr</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver">Another
+  most significant disadvantage of leaning backwards or even to the side, is
+  that an eventual counter reaction is produced. The result is loss of upper
+  body control and an excessive rocking motion every time the player stops and
+  turns.</span><b style="mso-bidi-font-weight:normal"><i style="mso-bidi-font-style:
+  normal"><span style="color:aqua"> <span class="video-placeholder"><span class="icon">▶</span><span>Video clip: <em>mvmnt chng of drctn err hesh</em></span></span><![if !supportNestedAnchors]><![endif]></span></i></b><span style="color:silver"> This would imply that the push produced by the legs is
+  only transmitted to the hips and not to the whole upper body. In other words,
+  the player is seen to be moving<span style="mso-spacerun: yes">  </span>with
+  a time lag between upper and lower body. The upper body always has to catch
+  up with the work done by the legs. Obviously, this is extremely negative,
+  because it is the upper body and the players racket that must arrive onto
+  the ball, and not the legs.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="283" valign="top" style="width:212.45pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1029" type="#_x0000_t75" style='width:206.25pt;height:154.5pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 5g_files/image008.jpg"
+    o:title="chng of drctionfrnt vw crct 1"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="275" height="206" src="SQUASH IN THE VEINS 5g_files/image009.jpg" v:shapes="_x0000_i1029"><![endif]><o:p></o:p></span></p>
+  </td>
+  <td width="13" colspan="2" valign="top" style="width:9.6pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="10" valign="top" style="width:7.2pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="282" colspan="2" valign="top" style="width:211.7pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:silver"><!--[if gte vml 1]><v:shape
+   id="_x0000_i1030" type="#_x0000_t75" style='width:205.5pt;height:154.5pt'
+   fillcolor="window">
+   <v:imagedata src="./SQUASH IN THE VEINS 5g_files/image010.jpg"
+    o:title="chng of drctionfrnt vw err"/>
+  </v:shape><![endif]--><![if !vml]><img border="0" width="274" height="206" src="SQUASH IN THE VEINS 5g_files/image011.jpg" v:shapes="_x0000_i1030"><![endif]><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="283" valign="top" style="width:212.45pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:teal">The
+  player is seen here, pushing off towards the backhand side. The correct
+  position of the trunk harnesses the push developed by the players right leg.<o:p></o:p></span></p>
+  </td>
+  <td width="13" colspan="2" valign="top" style="width:9.6pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="10" valign="top" style="width:7.2pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+  <td width="282" colspan="2" valign="top" style="width:211.7pt;
+  
+  
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><span style="color:teal">In
+  this case, however, the player is leaning backwards, and the right leg pushes
+  only the hips towards the left side of the court. A great deal of energy is
+  wasted, and the player would not be in a position to play an immediate shot
+  on the backhand.<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="588" colspan="6" valign="top" style="width:440.95pt;border:solid windowtext .5pt;
+  padding:0cm 3.1pt 0cm 3.1pt">
+  <p class="MsoBodyText2" style="text-align:justify"><![if !supportEmptyParas]>&nbsp;<![endif]><span style="color:silver"><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <![if !supportMisalignedColumns]>
+ <tr height="0">
+  <td width="283" style="border:none"></td>
+  <td width="11" style="border:none"></td>
+  <td width="2" style="border:none"></td>
+  <td width="10" style="border:none"></td>
+  <td width="153" style="border:none"></td>
+  <td width="141" style="border:none"></td>
+ </tr>
+ <![endif]>
+</table>
+
+<p class="MsoNormal"><span style="color:aqua;mso-ansi-language:EN-GB"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class="MsoNormal"><span style="color:aqua;mso-ansi-language:EN-GB"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class="MsoNormal"><span style="color:aqua;mso-ansi-language:EN-GB"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class="MsoNormal"><span style="color:aqua;mso-ansi-language:EN-GB"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class="MsoNormal"><span style="color:aqua;mso-ansi-language:EN-GB"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class="MsoNormal"><span style="color:aqua;mso-ansi-language:EN-GB"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class="MsoNormal"><span style="mso-bookmark:_Hlt525558191"><b style="mso-bidi-font-weight:normal"><span style="color:blue;mso-ansi-language:EN-GB"><span style="mso-spacerun: yes">   
+</span></span></b></span><span style="mso-bookmark:_Hlt525558191"></span><a href="XINDEX%20X-2.html#prepare to move"><span style="mso-bookmark:_Hlt525558191"><b style="mso-bidi-font-weight:normal"><span style="color:yellow;mso-ansi-language:
+EN-GB;text-decoration:none;text-underline:none">RETU<span style="mso-bookmark:
+_Hlt525558130">R</span>N TO INDEX</span></b></span></a><![if !supportNestedAnchors]><![endif]><span style="mso-bookmark:_Hlt525558191"><span style="color:yellow;mso-ansi-language:EN-GB"><span style="mso-spacerun:
+yes">                              </span></span></span><a href="SQUASH IN THE VEINS 6a.html"><span style="mso-bookmark:_Hlt525558191"><b style="mso-bidi-font-weight:normal"><span style="color:yellow;mso-ansi-language:
+EN-GB;text-decoration:none;text-underline:none">GO <span style="mso-bookmark:
+_Hlt525558153">T</span>O<span style="mso-bookmark:_Hlt525558172"> </span>N<span style="mso-bookmark:_Hlt524498879">E</span>X<span style="mso-bookmark:_Hlt524498971">T</span>
+<span style="mso-bookmark:_Hlt524498910">S</span>E<span style="mso-bookmark:
+_Hlt527281307">C</span>TION</span></b></span></a><![if !supportNestedAnchors]><![endif]><span style="mso-bookmark:_Hlt525558191"></span><span style="color:yellow;mso-ansi-language:
+EN-GB"><o:p></o:p></span></p>
+
+<p class="MsoNormal"><span style="font-size:12.0pt;mso-bidi-font-size:10.0pt;
+mso-ansi-language:EN-GB"><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+</div>
+  </div>
+  <div class="chapter-nav-bar" style="margin-top:48px; margin-bottom:0; border-top:1px solid var(--border); border-bottom:none; padding-top:16px;">
+    <a href="SQUASH IN THE VEINS 4a.html">← THE VOLLEY</a>
+    <span class="center"><a href="index.html">↑ Index</a></span>
+    <a href="SQUASH IN THE VEINS 8a.html">→ DECEPTION</a>
+  </div>
+</div>
+</div>
+<script>
+// ── THEME ──
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') document.documentElement.classList.add('light');
+})();
+
+function toggleTheme() {
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  updateThemeButtons();
+}
+
+function updateThemeButtons() {
+  const isLight = document.documentElement.classList.contains('light');
+  document.querySelectorAll('.theme-btn-label').forEach(el => {
+    el.textContent = isLight ? 'Dark' : 'Light';
+  });
+  document.querySelectorAll('.theme-btn-icon').forEach(el => {
+    el.textContent = isLight ? '🌙' : '☀️';
+  });
+}
+
+document.querySelectorAll('#theme-toggle, #nav-theme-toggle').forEach(btn => {
+  btn.addEventListener('click', toggleTheme);
+});
+
+updateThemeButtons();
+
+// ── MOBILE NAV DRAWER ──
+const nav = document.getElementById('nav');
+const overlay = document.getElementById('nav-overlay');
+const menuBtn = document.getElementById('topbar-menu-btn');
+
+function openDrawer() {
+  nav.classList.add('open');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  nav.classList.remove('open');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+if (menuBtn) menuBtn.addEventListener('click', openDrawer);
+if (overlay) overlay.addEventListener('click', closeDrawer);
+
+// Close drawer when a chapter link is tapped
+document.querySelectorAll('.nav-chapter.available').forEach(a => {
+  a.addEventListener('click', closeDrawer);
+});
+
+// ── COLLAPSIBLE NAV PARTS ──
+document.querySelectorAll('.nav-part-title').forEach(el => {
+  el.addEventListener('click', () => {
+    el.closest('.nav-part').classList.toggle('collapsed');
+  });
+});
+
+// ── NAV SEARCH ──
+const searchInput = document.getElementById('nav-search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.toLowerCase();
+    document.querySelectorAll('.nav-chapter').forEach(ch => {
+      const label = ch.querySelector('.ch-label')?.textContent.toLowerCase() || '';
+      ch.style.display = (!q || label.includes(q)) ? '' : 'none';
+    });
+    document.querySelectorAll('.nav-part').forEach(part => {
+      const visible = [...part.querySelectorAll('.nav-chapter')]
+        .some(ch => ch.style.display !== 'none');
+      part.style.display = visible ? '' : 'none';
+      if (q) part.classList.remove('collapsed');
+    });
+  });
+}
+</script>
+</body>
+</html>
